@@ -1,0 +1,30 @@
+// Parameter table of the Ring module（环）. Format: see core/params.js.
+
+export default {
+  id: "ring",
+  name: "环",
+  name_en: "Ring",
+  description: "冲击波、能量环、光环、护盾",
+  directional: false,
+  keepTiny: false,
+  ditherApplies: true,
+  layerDefaults: {},
+  layerRules: {"follow_dir": {"show_if_any": [["param.segments", {">": 0}], ["param.wobble", {">": 0.0}]]}, "angle_offset": {"show_if_any": [["param.segments", {">": 0}], ["param.wobble", {">": 0.0}]]}},
+  params: [
+    {"id": "radius", "kind": "num", "label": "最大半径", "label_en": "Radius", "default": 28.0, "group": "shape", "unit": "px", "scale": true, "min": 2.0, "max": 240.0, "step": 0.5},
+    {"id": "width", "kind": "num", "label": "环宽", "label_en": "Width", "default": 5.0, "group": "shape", "unit": "px", "scale": true, "min": 1.0, "max": 60.0, "step": 0.5},
+    {"id": "thin", "kind": "num", "label": "越扩越细", "label_en": "Thinning", "default": 0.75, "group": "shape", "tip": "扩散到最大时环宽剩多少（1 = 细成一条线）", "min": 0.0, "max": 1.0, "step": 0.01},
+    {"id": "start", "kind": "num", "label": "起始大小", "label_en": "Start Size", "default": 0.15, "group": "shape", "tip": "一开始的半径是最大半径的几成", "min": 0.0, "max": 1.0, "step": 0.01},
+    {"id": "squash", "kind": "num", "label": "地面透视", "label_en": "Squash", "default": 1.0, "group": "shape", "tip": "上下压扁成椭圆，像贴在地面上的冲击波（俯视、等距视角常用 0.3~0.5）", "min": 0.15, "max": 1.0, "step": 0.01},
+    {"id": "segments", "kind": "int", "label": "分段数", "label_en": "Segments", "default": 0, "group": "shape", "tip": "0 = 完整的环；大于 0 时切成虚线段", "min": 0, "max": 24, "step": 1},
+    {"id": "gap", "kind": "num", "label": "分段间隙", "label_en": "Gap", "default": 0.35, "group": "shape", "min": 0.05, "max": 0.9, "step": 0.01, "hide_if": ["segments", 0]},
+    {"id": "rings", "kind": "int", "label": "环数", "label_en": "Rings", "default": 1, "group": "shape", "tip": "几个环先后扩散", "min": 1, "max": 4, "step": 1},
+    {"id": "ring_delay", "kind": "num", "label": "环间隔", "label_en": "Ring Delay", "default": 0.15, "group": "shape", "min": 0.0, "max": 0.5, "step": 0.01, "hide_if": ["rings", 1]},
+    {"id": "mode", "kind": "enum", "label": "模式", "label_en": "Mode", "default": "expand", "group": "motion", "tip": "呼吸脉动和静止适合循环特效（光环、护盾）", "options": [["expand", "向外扩散", "Expand"], ["contract", "向内收缩", "Contract"], ["pulse", "呼吸脉动", "Pulse"], ["static", "静止（护盾）", "Static (shield)"]]},
+    {"id": "easing", "kind": "enum", "label": "速度曲线", "label_en": "Easing", "default": "out_cubic", "group": "motion", "options": [["linear", "匀速", "Linear"], ["out_quad", "缓出", "Ease Out"], ["out_cubic", "强缓出", "Strong Ease Out"], ["out_expo", "爆发", "Burst"], ["in_quad", "缓入", "Ease In"], ["in_out", "缓入缓出", "Ease In Out"], ["out_back", "回弹", "Back"]]},
+    {"id": "spin", "kind": "num", "label": "旋转", "label_en": "Spin", "default": 0.0, "group": "motion", "tip": "分段在一段动画里转几圈（循环特效用整数圈才能首尾衔接）", "unit": "圈", "min": -4.0, "max": 4.0, "step": 0.05, "show_if_any": [["segments", {">": 0}], ["wobble", {">": 0.0}]]},
+    {"id": "fill", "kind": "num", "label": "冲击闪光", "label_en": "Impact Flash", "default": 0.0, "group": "detail", "tip": "开头环内部先亮一下实心的光再向中心收缩；数值越大持续越久", "min": 0.0, "max": 1.0, "step": 0.01},
+    {"id": "wobble", "kind": "num", "label": "边缘起伏", "label_en": "Wobble", "default": 0.0, "group": "detail", "min": 0.0, "max": 1.0, "step": 0.01},
+    {"id": "rim", "kind": "num", "label": "外缘亮度", "label_en": "Rim Light", "default": 0.6, "group": "detail", "tip": "外缘比内缘亮多少", "min": 0.0, "max": 1.0, "step": 0.01},
+  ],
+};

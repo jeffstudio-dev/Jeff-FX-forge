@@ -1,0 +1,11 @@
+{
+  "name": "jeff-fx",
+  "version": "2.0.0",
+  "description": "Pixel-art battle VFX in plain JavaScript: wuxia & ninja moves, heavy firepower, fireworks. Tune them live, export sprite sheets.",
+  "type": "module",
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js" },
+  "scripts": { "check": "node tools/check.mjs", "render": "node tools/render.mjs" },
+  "license": "MIT",
+  "repository": "github:jeffstudio-dev/Jeff-FX-forge"
+}
