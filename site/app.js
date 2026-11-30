@@ -2,7 +2,7 @@
 import * as FX from "./src/index.js";
 import { isShown } from "./src/core/visibility.js";
 import { GROUP_NAMES } from "./src/core/globals.js";
-import MEDIA, { HERO } from "./media/media.js";
+import MEDIA, { HERO, COMMUNITY } from "./media/media.js";
 import { T } from "./i18n.js";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -67,6 +67,23 @@ fetch("https://api.github.com/repos/jeffstudio-dev/Jeff-FX-forge").then((r) => r
   if (j.stargazers_count != null) $(".stars").textContent = "★ " + j.stargazers_count;
 }).catch(() => {});
 
+// ---------------------------------------------------------------- community menu (bottom of the sidebar)
+const follow = $("#follow");
+function showFollow(on) {
+  follow.classList.toggle("open", on);
+  $("#followBtn").setAttribute("aria-expanded", String(on));
+}
+function loadQr() { // the WeChat code is fetched only when the menu is first opened
+  const img = $("#wechatQr");
+  if (!img.getAttribute("src") && COMMUNITY && COMMUNITY.wechat) img.src = COMMUNITY.wechat;
+}
+if (!COMMUNITY || !COMMUNITY.wechat) $("#wechatRow").hidden = true;
+follow.addEventListener("mouseenter", loadQr);
+$("#followBtn").addEventListener("click", (ev) => { ev.stopPropagation(); loadQr(); showFollow(!follow.classList.contains("open")); });
+document.addEventListener("click", (ev) => { if (!follow.contains(ev.target)) showFollow(false); });
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") showFollow(false); });
+$("#qqCopy").addEventListener("click", () => copyText("482858198"));
+
 // ---------------------------------------------------------------- hero stack
 let stackOrder = [], stackTimer = 0, stackRunning = !matchMedia("(prefers-reduced-motion: reduce)").matches;
 function buildStack() {
@@ -127,10 +144,7 @@ function buildCats() {
   for (const c of FX.CATEGORIES) add(c.id, nm(c), EFFECTS.filter((e) => e.category === c.id).length);
 }
 function buildStats() {
-  let params = 0;
-  for (const e of EFFECTS) for (const l of e.layers) params += FX.MODULES[l.module].params.length;
-  const s = (n, k) => el("div", {}, el("b", { textContent: n }), tr(k));
-  $("#stats").replaceChildren(s(EFFECTS.length, "statFx"), s(params.toLocaleString(), "statParams"), s(FX.CATEGORIES.length, "statCats"));
+  $("#stats").replaceChildren(el("div", {}, el("b", { textContent: EFFECTS.length }), tr("statFx")));
 }
 function buildGrid() {
   const grid = $("#grid");
@@ -177,6 +191,7 @@ const dlg = $("#fx"), cv = $("#cv"), ctx = cv.getContext("2d");
 let cur = null; // { id, base, preset }
 let anim = { frames: [], w: 0, h: 0, fps: 30, loop: false, durations: [], origin: [0, 0] };
 let playing = true, speed = 1, zoom = 0, fi = 0, acc = 0, last = 0, gen = 0;
+let actors = true; // show the demo hero and straw target (effects that have a demo staging)
 
 function openFx(id, tab = "info", overrides = null) {
   const e = BY_ID[id];
@@ -186,6 +201,8 @@ function openFx(id, tab = "info", overrides = null) {
   if (overrides) preset = FX.normalized(FX.withOverrides(preset, overrides));
   cur = { id, base, preset };
   zoom = 0;
+  $("#actorsSeg").hidden = !FX.hasDemo(id);
+  $("#exportDemoNote").hidden = !FX.hasDemo(id);
   fillInfo();
   buildParams();
   setTab(tab);
@@ -229,6 +246,7 @@ function rerender(delay = 90) {
   clearTimeout(rerender.t);
   rerender.t = setTimeout(() => {
     if (my !== gen || !cur) return;
+    if (actors && FX.hasDemo(cur.id)) { renderDemo(my); return; }
     let job;
     try { job = FX.makeJob(cur.preset); } catch (err) { console.error(err); return; }
     const out = [];
@@ -252,6 +270,31 @@ function rerender(delay = 90) {
     };
     requestAnimationFrame(step);
   }, delay);
+}
+// the effect played by the demo hero on a straw target; mirroring flips the whole picture so the hero still faces the target
+function renderDemo(my) {
+  let d;
+  const flip = !!cur.preset.globals.flip_h;
+  try {
+    const p = structuredClone(cur.preset);
+    p.id = cur.id;
+    p.globals.flip_h = false;
+    d = FX.renderDemo(p);
+  } catch (err) { console.error(err); return; }
+  if (my !== gen) return;
+  const frames = d.frames.map((px) => {
+    if (flip) {
+      const m = new Uint8ClampedArray(px.length), row = d.w * 4;
+      for (let y = 0; y < d.h; y++) for (let x = 0; x < d.w; x++) m.set(px.subarray(y * row + x * 4, y * row + x * 4 + 4), y * row + (d.w - 1 - x) * 4);
+      px = m;
+    }
+    return new ImageData(px, d.w, d.h);
+  });
+  $("#busy").hidden = true;
+  const sizeChanged = anim.w !== d.w || anim.h !== d.h;
+  anim = { frames, w: d.w, h: d.h, fps: d.fps, loop: d.loop, durations: d.ms.map((ms) => (ms * d.fps) / 1000), origin: d.feet };
+  if (fi >= frames.length) fi = 0;
+  if (sizeChanged || !zoom) fitZoom();
 }
 function fitZoom(z) {
   const st = $("#stage");
@@ -292,6 +335,12 @@ function tick(t) {
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
+$("#actorsBtn").addEventListener("click", () => {
+  actors = !actors;
+  $("#actorsBtn").classList.toggle("on", actors);
+  fi = 0; acc = 0; zoom = 0;
+  rerender(0);
+});
 $("#play").addEventListener("click", () => { playing = !playing; $("#play").textContent = playing ? "❚❚" : "▶"; });
 $("#again").addEventListener("click", () => { fi = 0; acc = 0; playing = true; $("#play").textContent = "❚❚"; draw(); });
 $$("#speeds button").forEach((b) => b.addEventListener("click", () => { speed = +b.dataset.s; $$("#speeds button").forEach((x) => x.classList.toggle("on", x === b)); }));

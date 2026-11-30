@@ -10,6 +10,7 @@
 import { makeJob as makeJobFromPreset, normalizePreset, makeLayer } from "./core/renderer.js";
 import { GLOBAL_DEFS, LAYER_DEFS, GROUP_NAMES } from "./core/globals.js";
 import { PALETTES, THEMES, themeSlots } from "./core/palette.js";
+import { composeDemo, hasDemo, SHOWS } from "./stage/demo.js";
 
 import anqi from "./modules/anqi.js";
 import burst from "./modules/burst.js";
@@ -29,7 +30,7 @@ import wuxia from "./presets/wuxia.js";
 import heavy from "./presets/heavy.js";
 import fireworks from "./presets/fireworks.js";
 
-export const VERSION = "2.0.0";
+export const VERSION = "2.1.0";
 
 export const MODULES = Object.fromEntries(
   [particles, burst, light, ring, glyph, anqi, lightningThrust, windOrb, taiji, dragon, dragonClaw, gatling, grenade].map((m) => [m.id, m]),
@@ -83,6 +84,18 @@ export function renderAll(effect, overrides, opts) {
   for (let f = 0; f < job.frameCount; f++) frames.push(job.frame(f).pixels);
   return { w: job.w, h: job.h, fps: job.fps, loop: job.loop, origin: job.origin, durations: Array.from(job.durations), frames };
 }
+
+// The effect played by the demo hero on a straw target (only effects listed in SHOWS: the thrown weapons,
+// the lightning lunge and the wind blade orb). Same overrides as makeJob. The effect itself is unchanged; this is for showing it.
+// → { w, h, fps, loop, frames: [Uint8ClampedArray], ms: [milliseconds per frame], feet: [x, y], target, effectFrames }
+export function renderDemo(effect, overrides) {
+  const preset = typeof effect === "string" ? get(effect) : effect;
+  const p = overrides ? withOverrides(preset, overrides) : preset;
+  if (!hasDemo(p.id)) throw new Error(`No demo staging for: ${p.id}`);
+  return composeDemo(p.id, normalizePreset(p, MODULES), renderAll(p));
+}
+
+export { hasDemo, SHOWS };
 
 // Full parameter values of an effect (defaults filled in), for editors.
 export const normalized = (effect) => normalizePreset(typeof effect === "string" ? get(effect) : effect, MODULES);

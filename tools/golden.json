@@ -29,5 +29,11 @@
   "firework_text": "ff2192448ca6106018a920a1e55b1ea40d3452100d0be91f6cb748378481fdaa",
   "firework_fountain": "f745ba8afbb9f58c8c5fd5c8404400f9b29b4b22e6b052c0ccdac44625331bfd",
   "firework_fan": "3b428fef2ffeaa7517db3994da1c34d697c304d965f40fc1814db7bd3ba88abb",
-  "firework_waterfall": "9db9319e69bf5f93be1d54631be6d035f59d7700e1aacec00b10a5d9b92baed8"
+  "firework_waterfall": "9db9319e69bf5f93be1d54631be6d035f59d7700e1aacec00b10a5d9b92baed8",
+  "demo:lightning_lunge": "7a5c3216e36cbe72c1d1873ba9536457ca9273b466292d69920902f70d92d4d6",
+  "demo:wind_blade_orb": "fab01aefe3b02fa997108dcbd5cc1116a5692cc766cb1b2543444dbf72a743fe",
+  "demo:shuriken": "dcf53186618511775eaabc3bb0c472962f44770c324d4e4815f664b9b95037a7",
+  "demo:shuriken_lightning": "d4497c84f836b3c8c75a68bd4ead5eaf9661988ee6134ce2d8a8f47fc22c23ba",
+  "demo:feibiao": "3372110848f650647df98312685ee7930fb07e65870fc76c9f394fabd23ca711",
+  "demo:feibiao_volley": "d5f70da1b89de14567cbd31db00d7d1f5641cd715657ae19d4385a3be9234fa5"
 }

@@ -29,6 +29,7 @@
 打开[展示页](https://jeffstudio-dev.github.io/Jeff-FX-forge/)，点开任意一款：
 
 - 调参数、换色板、换随机种子、镜像，0.25×~1× 慢放，1~4× 放大；
+- 手里剑、飞镖、雷光突刺、风刃旋丸由演示人物对着稻草人放出来，可以关掉只看特效；
 - 「导出」里下载精灵图（透明底 PNG + Aseprite 格式的 JSON，带每帧时长、帧率和原点）；
 - 「复制分享链接」把当前参数写进网址，发给别人能原样打开。
 
@@ -48,6 +49,17 @@ for (let f = 0; f < job.frameCount; f++) {
 
 改参数用覆盖：`{ globals: {...}, layers: { 0: { params: {...} } } }`。也可以 `get(id)` 拿到预设对象自己改，再交给 `makeJob`。
 
+### 演示：人物和稻草人
+
+`renderDemo(id, 覆盖)` 让演示人物（武侠少年）对着稻草人放这款特效：人物蓄力、出招或冲刺，稻草人被打中会摇晃、闪白、按元素染色、飞出稻草。现在有手里剑·三连掷、雷光手里剑、飞镖、飞镖·三连发、雷光突刺、风刃旋丸（`SHOWS` 里的 id，`hasDemo(id)` 可以查）。只用来展示，特效本身和导出的精灵图都不含人物。
+
+```js
+import { renderDemo } from "./src/index.js";
+
+const d = renderDemo("feibiao_volley");
+// d.w × d.h，d.frames[i] 是 RGBA，d.ms[i] 是这一帧的毫秒数，d.feet 是人物脚底的位置
+```
+
 ### 用命令行导出
 
 ```bash
@@ -66,6 +78,7 @@ node tools/render.mjs firework_heart --frames
 | `src/modules/` | 特效模块（画什么、怎么动） |
 | `src/schema/` | 各模块的参数说明（名字、范围、显示条件） |
 | `src/presets/` | 31 款预设 |
+| `src/stage/` | 演示舞台：人物图集、稻草人、每款怎么演 |
 | `tools/` | 导出工具、自检（`node tools/check.mjs`）、展示页生成 |
 | `site/` | 展示页源码 |
 
@@ -104,7 +117,7 @@ Every effect is a preset: canvas, timing, palettes and a few layers of modules (
 
 ### In the browser
 
-Open the [showcase](https://jeffstudio-dev.github.io/Jeff-FX-forge/) and click any effect to tune parameters, palettes and the seed, slow it down, zoom in, and download a sprite sheet (transparent PNG + Aseprite-style JSON with frame durations, fps and the pivot). "Copy share link" puts your settings in the URL.
+Open the [showcase](https://jeffstudio-dev.github.io/Jeff-FX-forge/) and click any effect to tune parameters, palettes and the seed, slow it down, zoom in, and download a sprite sheet (transparent PNG + Aseprite-style JSON with frame durations, fps and the pivot). "Copy share link" puts your settings in the URL. The shuriken, darts, lightning lunge and wind blade orb are played by a demo hero on a straw target; switch it off to see the effect alone.
 
 ### In JavaScript
 
@@ -118,6 +131,17 @@ const { pixels } = job.frame(10); // Uint8ClampedArray, RGBA, job.w × job.h
 ```
 
 Overrides: `{ globals: {...}, layers: { 0: { params: {...} } } }`, or take a preset with `get(id)`, change it and pass it to `makeJob`.
+
+### Demo: hero and straw target
+
+`renderDemo(id, overrides)` has the demo hero (a wuxia youth) use the effect on a straw target: he charges, strikes or dashes, and the target rocks, flashes, takes the element's tint and sheds straw. Available for Triple Shuriken, Lightning Shuriken, Dart, Dart Volley, Lightning Lunge and Wind Blade Orb (`SHOWS`, or check with `hasDemo(id)`). It is for showing the effect; the effect itself and exported sheets never include the hero.
+
+```js
+import { renderDemo } from "./src/index.js";
+
+const d = renderDemo("feibiao_volley");
+// d.w × d.h, d.frames[i] is RGBA, d.ms[i] its milliseconds, d.feet where the hero stands
+```
 
 ### From the command line
 
