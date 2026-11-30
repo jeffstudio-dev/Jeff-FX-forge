@@ -15,7 +15,7 @@
 
 **中文** | [English](README_EN.md)
 
-[![展示页](https://img.shields.io/badge/%E5%B1%95%E7%A4%BA%E9%A1%B5-%E5%AE%9E%E6%97%B6%E8%B0%83%E5%8F%82-d9f45f)](https://jeffstudio-dev.github.io/Jeff-FX-forge/) [![国内镜像](https://img.shields.io/badge/%E5%9B%BD%E5%86%85%E9%95%9C%E5%83%8F-jeffstudio.work-24231f)](https://jeffstudio.work/) <a href="#community"><img src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E7%BE%A4-07C160?logo=wechat&logoColor=white" alt="微信群" height="20"></a> <a href="#community"><img src="https://img.shields.io/badge/QQ%20%E7%BE%A4-482858198-12B7F5?logo=tencentqq&logoColor=white" alt="QQ 群 482858198" height="20"></a>
+[![展示页](https://img.shields.io/badge/%E5%B1%95%E7%A4%BA%E9%A1%B5-%E5%AE%9E%E6%97%B6%E8%B0%83%E5%8F%82-d9f45f)](https://jeffstudio-dev.github.io/Jeff-FX-forge/) [![国内镜像](https://img.shields.io/badge/%E5%9B%BD%E5%86%85%E9%95%9C%E5%83%8F-jeffstudio.work-24231f)](https://jeffstudio.work/) <a href="#community"><img src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E7%BE%A4-07C160?logo=wechat&logoColor=white" alt="微信群" height="20"></a> <a href="#community"><img src="https://img.shields.io/badge/QQ%20%E4%BA%8C%E7%BE%A4-679543950-12B7F5?logo=tencentqq&logoColor=white" alt="QQ 二群 679543950" height="20"></a>
 
 [![GitHub stars](https://img.shields.io/github/stars/jeffstudio-dev/Jeff-FX-forge)](https://github.com/jeffstudio-dev/Jeff-FX-forge/stargazers)
 [![许可 MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT-blue)](LICENSE)
@@ -241,9 +241,9 @@ Jeff FX 1.x 是 Godot 4 插件（129 款特效），保留在 [`godot` 分支](h
 
 ## 💬 交流群
 
-| 微信群 · Jeff Studio 内测群 | QQ 群 · Jeff Studio 插件 |
+| 微信群 · Jeff Studio 内测群 | QQ 二群 · Jeff Studio 插件 |
 |---|---|
-| 用微信扫描下方二维码入群。 | 在 QQ 里搜索群号 **482858198**，或扫描下方二维码入群。 |
-| <a href="docs/community/wechat-group-20261129.png"><img src="docs/community/wechat-group-20261129.png" alt="Jeff Studio 内测微信群二维码" width="280"></a> | <a href="docs/community/qq-group.png"><img src="docs/community/qq-group.png" alt="Jeff Studio 插件 QQ 群二维码，群号 482858198" width="280"></a> |
+| 用微信扫描下方二维码入群。 | 一群已满，请在 QQ 里搜索二群群号 **679543950** 入群。 |
+| <a href="docs/community/wechat-group-20261129.png"><img src="docs/community/wechat-group-20261129.png" alt="Jeff Studio 内测微信群二维码" width="280"></a> | 群号 **679543950** |
 
 微信二维码 **2026-12-06** 前有效（以微信提示为准）；过期的话，先进 QQ 群获取新的入群方式。

@@ -15,7 +15,7 @@
 
 [中文](README.md) | **English**
 
-[![Showcase](https://img.shields.io/badge/Showcase-live%20tuning-d9f45f)](https://jeffstudio-dev.github.io/Jeff-FX-forge/) [![China mirror](https://img.shields.io/badge/China%20mirror-jeffstudio.work-24231f)](https://jeffstudio.work/) <a href="#community"><img src="https://img.shields.io/badge/WeChat%20group-07C160?logo=wechat&logoColor=white" alt="WeChat group" height="20"></a> <a href="#community"><img src="https://img.shields.io/badge/QQ%20group-482858198-12B7F5?logo=tencentqq&logoColor=white" alt="QQ group 482858198" height="20"></a>
+[![Showcase](https://img.shields.io/badge/Showcase-live%20tuning-d9f45f)](https://jeffstudio-dev.github.io/Jeff-FX-forge/) [![China mirror](https://img.shields.io/badge/China%20mirror-jeffstudio.work-24231f)](https://jeffstudio.work/) <a href="#community"><img src="https://img.shields.io/badge/WeChat%20group-07C160?logo=wechat&logoColor=white" alt="WeChat group" height="20"></a> <a href="#community"><img src="https://img.shields.io/badge/QQ%20group%202-679543950-12B7F5?logo=tencentqq&logoColor=white" alt="QQ group 2 679543950" height="20"></a>
 
 [![GitHub stars](https://img.shields.io/github/stars/jeffstudio-dev/Jeff-FX-forge)](https://github.com/jeffstudio-dev/Jeff-FX-forge/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -269,10 +269,10 @@ sharing the showcase with game-dev friends helps just as much. Sponsorship does 
 
 ## 💬 Community
 
-| WeChat · Jeff Studio beta group | QQ · Jeff Studio plugins |
+| WeChat · Jeff Studio beta group | QQ group 2 · Jeff Studio plugins |
 |---|---|
-| Scan the QR code below with WeChat. | Search for group **482858198** in QQ, or scan the QR code below. |
-| <a href="docs/community/wechat-group-20261129.png"><img src="docs/community/wechat-group-20261129.png" alt="Jeff Studio beta WeChat group QR code" width="280"></a> | <a href="docs/community/qq-group.png"><img src="docs/community/qq-group.png" alt="Jeff Studio plugins QQ group QR code, group 482858198" width="280"></a> |
+| Scan the QR code below with WeChat. | Group 1 is full. Search for group 2, **679543950**, in QQ. |
+| <a href="docs/community/wechat-group-20261129.png"><img src="docs/community/wechat-group-20261129.png" alt="Jeff Studio beta WeChat group QR code" width="280"></a> | Group number: **679543950** |
 
 The WeChat QR code is valid before **2026-12-06** (subject to WeChat's notice). If it has expired, join the QQ group
 for the latest way in.

@@ -82,7 +82,7 @@ follow.addEventListener("mouseenter", loadQr);
 $("#followBtn").addEventListener("click", (ev) => { ev.stopPropagation(); loadQr(); showFollow(!follow.classList.contains("open")); });
 document.addEventListener("click", (ev) => { if (!follow.contains(ev.target)) showFollow(false); });
 document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") showFollow(false); });
-$("#qqCopy").addEventListener("click", () => copyText("482858198"));
+$("#qqCopy").addEventListener("click", () => copyText("679543950"));
 
 // ---------------------------------------------------------------- hero stack
 let stackOrder = [], stackTimer = 0, stackRunning = !matchMedia("(prefers-reduced-motion: reduce)").matches;
