@@ -1,39 +1,138 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./docs/brand/logo-reverse.svg">
+  <source media="(prefers-color-scheme: light)" srcset="./docs/brand/logo.svg">
+  <img alt="Jeff FX 标志" src="./docs/brand/logo.svg" width="96" height="96">
+</picture>
+
 # Jeff FX
 
-**开源的像素战斗特效，纯 JavaScript。** 武侠与忍术、重火力、烟花共 31 款，在网页里实时调参数，导出精灵图放进你的游戏。
+**开源的像素战斗特效，纯 JavaScript。**<br>
+武侠与忍术、重火力、烟花共 31 款，在网页里实时调参数，导出精灵图放进你的游戏。
 
-**Open-source pixel-art battle effects in plain JavaScript.** 31 effects — wuxia & ninja moves, heavy firepower, fireworks. Tune them live in the browser and export sprite sheets for any engine.
+<a href="#support"><img src="https://img.shields.io/badge/%E2%98%95%20%E6%94%AF%E6%8C%81%E4%BD%9C%E8%80%85-d9f45f?style=for-the-badge" alt="☕ 支持作者" height="32"></a>
 
-**展示页 / Showcase:** https://jeffstudio-dev.github.io/Jeff-FX-forge/ · 国内镜像 / China mirror: https://jeffstudio.work/
+**中文** | [English](README_EN.md)
 
-![Jeff FX preview](docs/preview.png)
+[![展示页](https://img.shields.io/badge/%E5%B1%95%E7%A4%BA%E9%A1%B5-%E5%AE%9E%E6%97%B6%E8%B0%83%E5%8F%82-d9f45f)](https://jeffstudio-dev.github.io/Jeff-FX-forge/) [![国内镜像](https://img.shields.io/badge/%E5%9B%BD%E5%86%85%E9%95%9C%E5%83%8F-jeffstudio.work-24231f)](https://jeffstudio.work/) <a href="#community"><img src="https://img.shields.io/badge/%E5%BE%AE%E4%BF%A1%E7%BE%A4-07C160?logo=wechat&logoColor=white" alt="微信群" height="20"></a> <a href="#community"><img src="https://img.shields.io/badge/QQ%20%E7%BE%A4-482858198-12B7F5?logo=tencentqq&logoColor=white" alt="QQ 群 482858198" height="20"></a>
 
-[中文](#中文) · [English](#english)
+[![GitHub stars](https://img.shields.io/github/stars/jeffstudio-dev/Jeff-FX-forge)](https://github.com/jeffstudio-dev/Jeff-FX-forge/stargazers)
+[![许可 MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT-blue)](LICENSE)
+[![版本 2.1.0](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-2.1.0-d9f45f)](CHANGELOG.md)
+[![自检](https://github.com/jeffstudio-dev/Jeff-FX-forge/actions/workflows/check.yml/badge.svg)](https://github.com/jeffstudio-dev/Jeff-FX-forge/actions/workflows/check.yml)
+[![JavaScript 零依赖](https://img.shields.io/badge/JavaScript-%E9%9B%B6%E4%BE%9D%E8%B5%96-f7df1e?logo=javascript&logoColor=black)](src/index.js)
+[![Godot 版在 godot 分支](https://img.shields.io/badge/Godot%204-godot%20%E5%88%86%E6%94%AF-478cbf?logo=godotengine&logoColor=white)](https://github.com/jeffstudio-dev/Jeff-FX-forge/tree/godot)
 
----
+<img src="./docs/readme/cover.webp" width="100%" alt="五款特效同时播放：飞龙在天、烈焰手雷、烟花·心形绽放、演示人物对着稻草人放雷光突刺、弹雨加特林">
 
-## 中文
+[**▶ 在展示页看全部 31 款**](https://jeffstudio-dev.github.io/Jeff-FX-forge/) · [**国内镜像**](https://jeffstudio.work/)
 
-### 有什么
+</div>
+
+## 这是什么
+
+飞龙、暗器、雷光、手雷、加特林、烟花……每一款特效都由代码一帧一帧画出来，参数全部能改，**同一个种子永远画出同样的像素**。
+
+它不是现成的图片或视频素材。每款特效是一份纯数据的「预设」：画布、时长、色板，再加上几层模块（粒子、光、冲击环、龙、暗器……）和它们的参数。渲染器按预设逐帧画出 RGBA 像素，所以你可以在网页里调好直接导出精灵图，也可以在自己的游戏里实时渲染。
+
+**一款特效 = 几层模块叠起来**
+
+<img src="./docs/readme/layers.webp" width="100%" alt="飞龙在天拆成三组图层，再合成完整特效">
+
+<sub>飞龙在天的 12 层分成三组：<b>脚下法阵 · 护体金光 · 聚气 · 升腾气流</b>（4 层）＋ <b>金龙</b>（1 层）＋ <b>地面光 · 冲击波 · 余波 · 尘浪 · 碎石 · 火星 · 金色气雾</b>（7 层）＝ 完整的飞龙在天。每一层都能单独开关、换色板、改出场时间和参数。</sub>
+
+## 最近更新
+
+> [!IMPORTANT]
+> ### 🥋 2026-11-30 · 2.1 演示人物和稻草人
+> 手里剑、飞镖、雷光突刺、风刃旋丸现在由演示人物对着稻草人放出来：人物蓄力、出招、冲刺，稻草人被打中会摇晃、闪白、按元素染色、飞出稻草。展示页加宽，预览一律用透明棋盘格底。
+
+- **2026-11-29 · 2.0 改成纯 JavaScript。** 没有任何依赖，浏览器和 Node 都能跑；31 款和移植前的渲染器逐像素一致，每次提交 CI 都逐帧核对。
+- **Godot 插件（1.x）** 移到 [`godot` 分支](https://github.com/jeffstudio-dev/Jeff-FX-forge/tree/godot)，v1.1 发布还在。
+- 完整记录见 [CHANGELOG.md](CHANGELOG.md)。
+
+## 快速开始
+
+不用安装。打开[展示页](https://jeffstudio-dev.github.io/Jeff-FX-forge/)（国内访问慢就用[镜像](https://jeffstudio.work/)），点开任意一款就能调。
+
+| 想做什么 | 怎么做 |
+|---|---|
+| 先看看、调一调 | 在展示页点开一款：调参数、换色板、换种子、0.25×–1× 慢放、1–4× 放大 |
+| 拿精灵图放进 Godot / Unity / GameMaker / Phaser | 展示页「导出」，或者 `node tools/render.mjs <id>`：透明底 PNG + Aseprite 格式 JSON |
+| 在网页游戏里实时渲染 | `import { makeJob } from ".../src/index.js"`，一帧一帧拿 RGBA 像素（[见下文](#在-js-里用)） |
+| 把调好的效果发给别人 | 「复制分享链接」，参数写在网址里，对方打开就是同样的画面 |
+| 改出自己的版本 | `get(id)` 拿到预设，改图层和参数，再交给 `makeJob` |
+
+想在本机用命令行导出：
+
+```bash
+git clone https://github.com/jeffstudio-dev/Jeff-FX-forge.git
+cd Jeff-FX-forge
+node tools/render.mjs --list
+node tools/render.mjs grenade_frost --seed 7
+```
+
+## 特效库
+
+三个大类共 31 款，都能在[展示页](https://jeffstudio-dev.github.io/Jeff-FX-forge/)里搜索、筛选、调参数。下面每格的 id 可以直接交给 `makeJob` 或 `tools/render.mjs`。
+
+<table>
+<tr>
+<td align="center" width="50%"><b>武侠与忍术</b> · 双龙取水<br><img src="./docs/readme/fx/double_dragon.webp" width="100%" alt="双龙取水：金龙和银龙缠成双螺旋升天，再砸回脚下"><br><sub><code>double_dragon</code>：金龙银龙缠成双螺旋升天，再并肩砸回脚下</sub></td>
+<td align="center" width="50%"><b>武侠与忍术</b> · 龙爪手<br><img src="./docs/readme/fx/dragon_claw.webp" width="100%" alt="龙爪手：胸前凝出金色龙爪，探出扣住目标"><br><sub><code>dragon_claw</code>：凝出一只金色龙爪，一把扣住目标再散成金芒</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>武侠与忍术</b> · 风刃旋丸<br><img src="./docs/readme/fx/wind_blade_orb.webp" width="100%" alt="风刃旋丸：演示人物蓄力推出风球，在稻草人身上炸成气旋"><br><sub><code>wind_blade_orb</code>：风往掌心灌，攒成高速旋转的风球推出去炸开</sub></td>
+<td align="center" width="50%"><b>武侠与忍术</b> · 太极阵法<br><img src="./docs/readme/fx/taiji_formation.webp" width="100%" alt="太极阵法：脚下展开青玉太极阵，太极和八卦反向旋转"><br><sub><code>taiji_formation</code>：贴地展开青玉太极阵，太极和八卦反向旋转</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>重火力</b> · 霜冻手雷<br><img src="./docs/readme/fx/grenade_frost.webp" width="100%" alt="霜冻手雷：冰晶管炸开一朵白色冰花，冰雾由青转深蓝"><br><sub><code>grenade_frost</code>：炸开一朵白色冰花，冰雾由青转深蓝</sub></td>
+<td align="center" width="50%"><b>重火力</b> · 雷暴手雷<br><img src="./docs/readme/fx/grenade_thunder.webp" width="100%" alt="雷暴手雷：白芯亮球，十六道分叉闪电从中心打出"><br><sub><code>grenade_thunder</code>：白芯亮球，十六道分叉闪电一笔打到底</sub></td>
+</tr>
+<tr>
+<td align="center" width="50%"><b>烟花</b> · 垂柳绽放<br><img src="./docs/readme/fx/firework_willow.webp" width="100%" alt="垂柳绽放：金色长尾缓缓垂落"><br><sub><code>firework_willow</code>：金色长尾缓缓垂落，像柳条挂满夜空</sub></td>
+<td align="center" width="50%"><b>烟花</b> · 土星绽放<br><img src="./docs/readme/fx/firework_saturn.webp" width="100%" alt="土星绽放：紫色小球外面一圈金色光环"><br><sub><code>firework_saturn</code>：紫色小球外面飞出一圈压扁的金色光环</sub></td>
+</tr>
+</table>
+
+<details>
+<summary><b>全部 31 款和它们的 id</b></summary>
 
 | 大类 | 特效 |
 |---|---|
-| 武侠与忍术（11） | 飞龙在天、双龙取水、龙爪手、苦无、手里剑·三连掷、雷光手里剑、飞镖、飞镖·三连发、雷光突刺、风刃旋丸、太极阵法 |
-| 重火力（4） | 弹雨加特林、烈焰手雷、霜冻手雷、雷暴手雷 |
-| 烟花（16） | 球形、垂柳、棕榈、圆环、土星、十字分裂、千轮、碎裂、频闪、心形、星形、笑脸、文字、地面喷泉、扇形齐射、瀑布垂落 |
+| 武侠与忍术（11） | 飞龙在天 `flying_dragon` · 双龙取水 `double_dragon` · 龙爪手 `dragon_claw` · 苦无 `kunai` · 手里剑·三连掷 `shuriken` · 雷光手里剑 `shuriken_lightning` · 飞镖 `feibiao` · 飞镖·三连发 `feibiao_volley` · 雷光突刺 `lightning_lunge` · 风刃旋丸 `wind_blade_orb` · 太极阵法 `taiji_formation` |
+| 重火力（4） | 弹雨加特林 `gatling_storm` · 烈焰手雷 `grenade_blaze` · 霜冻手雷 `grenade_frost` · 雷暴手雷 `grenade_thunder` |
+| 烟花（16） | 球形 `firework_sphere` · 垂柳 `firework_willow` · 棕榈 `firework_palm` · 圆环 `firework_ring` · 土星 `firework_saturn` · 十字分裂 `firework_crossette` · 千轮 `firework_multibreak` · 碎裂 `firework_crackle` · 频闪 `firework_strobe` · 心形 `firework_heart` · 星形 `firework_star` · 笑脸 `firework_smile` · 文字 `firework_text` · 地面喷泉 `firework_fountain` · 扇形齐射 `firework_fan` · 瀑布垂落 `firework_waterfall` |
 
-每款都是一份「预设」：画布、时长、色板，加上几层模块（粒子、光、射线、龙、暗器……）和它们的参数。参数全部能改，同一个种子永远画出同样的像素。
+`node tools/render.mjs --list` 也会列出全部。
 
-### 在网页里用
+</details>
 
-打开[展示页](https://jeffstudio-dev.github.io/Jeff-FX-forge/)，点开任意一款：
+## 展示页：实时调参
 
-- 调参数、换色板、换随机种子、镜像，0.25×~1× 慢放，1~4× 放大；
-- 手里剑、飞镖、雷光突刺、风刃旋丸由演示人物对着稻草人放出来，可以关掉只看特效；
-- 「导出」里下载精灵图（透明底 PNG + Aseprite 格式的 JSON，带每帧时长、帧率和原点）；
-- 「复制分享链接」把当前参数写进网址，发给别人能原样打开。
+点开任意一款就是调参弹窗：左边是实时预览，右边是整体参数和每一层的参数，改完马上重画。
 
-### 在 JS 里用
+<img src="./docs/readme/tuning-zh.webp" width="100%" alt="展示页的调参弹窗：左边雷光突刺的实时预览，右边整体参数和图层列表">
+
+- **预览**：暂停、重播，0.25×–1× 慢放，1–4× 放大，底色可选透明、暗、地面、天空、亮、黑；
+- **演示**：手里剑、飞镖、雷光突刺、风刃旋丸由演示人物对着稻草人放出来，可以关掉只看特效；
+- **导出**：按当前参数下载精灵图（透明底 PNG + Aseprite 格式 JSON）；导出的只有特效本身，不含人物和稻草人；
+- **分享**：「复制分享链接」把当前参数写进网址。
+
+## 你会得到
+
+| 输出 | 说明 |
+|---|---|
+| 精灵图 PNG | 透明底，所有帧排成网格（`--cols` 定列数） |
+| 精灵图 JSON | Aseprite「hash」格式：每帧的位置和毫秒时长；`meta.jeff_fx` 里有帧率、是否循环、单帧尺寸和原点（`pivot`） |
+| 单帧 PNG | `tools/render.mjs <id> --frames`，一帧一张 |
+| 实时像素 | `job.frame(f).pixels`：RGBA 的 `Uint8ClampedArray`，可以直接 `putImageData` |
+| 演示动画 | `renderDemo(id)`：演示人物对着稻草人放这款特效，用来展示 |
+
+精灵图能直接导进 Godot、Unity、GameMaker、Phaser：用最近邻采样、不压缩，原点按 JSON 里的 `meta.jeff_fx.pivot` 设置，帧率按 `meta.jeff_fx.fps`。
+
+## 在 JS 里用
 
 没有任何依赖，浏览器和 Node 都能跑。把 `src/` 复制进项目，或者直接从展示页引用：
 
@@ -49,9 +148,7 @@ for (let f = 0; f < job.frameCount; f++) {
 
 改参数用覆盖：`{ globals: {...}, layers: { 0: { params: {...} } } }`。也可以 `get(id)` 拿到预设对象自己改，再交给 `makeJob`。
 
-### 演示：人物和稻草人
-
-`renderDemo(id, 覆盖)` 让演示人物（武侠少年）对着稻草人放这款特效：人物蓄力、出招或冲刺，稻草人被打中会摇晃、闪白、按元素染色、飞出稻草。现在有手里剑·三连掷、雷光手里剑、飞镖、飞镖·三连发、雷光突刺、风刃旋丸（`SHOWS` 里的 id，`hasDemo(id)` 可以查）。只用来展示，特效本身和导出的精灵图都不含人物。
+**演示人物和稻草人**：`renderDemo(id, 覆盖)` 让演示人物（武侠少年）对着稻草人放这款特效。现在有手里剑·三连掷、雷光手里剑、飞镖、飞镖·三连发、雷光突刺、风刃旋丸（`hasDemo(id)` 可以查）。
 
 ```js
 import { renderDemo } from "./src/index.js";
@@ -60,17 +157,27 @@ const d = renderDemo("feibiao_volley");
 // d.w × d.h，d.frames[i] 是 RGBA，d.ms[i] 是这一帧的毫秒数，d.feet 是人物脚底的位置
 ```
 
-### 用命令行导出
+## 命令行
 
 ```bash
-node tools/render.mjs --list
-node tools/render.mjs dragon_claw --seed 3 --out out/dragon_claw
-node tools/render.mjs firework_heart --frames
+node tools/render.mjs --list                                     # 列出全部 31 款
+node tools/render.mjs dragon_claw --seed 3 --out out/dragon_claw # 精灵图 PNG + JSON
+node tools/render.mjs firework_heart --frames                    # 每帧一张 PNG
+node tools/render.mjs kunai --flip --cols 10                     # 水平翻转，每行 10 帧
 ```
 
-精灵图能直接导进 Godot、Unity、GameMaker、Phaser：用最近邻采样、不压缩，原点按 JSON 里 `meta.jeff_fx.pivot` 设置，帧率按 `meta.jeff_fx.fps`。
+其他选项：`--scale k` 整体缩放（按比例画大，不是放大像素）。
 
-### 目录
+## 环境要求
+
+| 需要 | 用来 |
+|---|---|
+| 现代浏览器 | 展示页、在网页里实时渲染 |
+| Node.js 18 以上 | 命令行导出和自检（CI 用 Node 22） |
+| Python 3 + Pillow | 只在生成展示页和 README 动图时用（打包动图 WebP） |
+
+<details>
+<summary><b>目录结构</b></summary>
 
 | 路径 | 是什么 |
 |---|---|
@@ -79,84 +186,64 @@ node tools/render.mjs firework_heart --frames
 | `src/schema/` | 各模块的参数说明（名字、范围、显示条件） |
 | `src/presets/` | 31 款预设 |
 | `src/stage/` | 演示舞台：人物图集、稻草人、每款怎么演 |
-| `tools/` | 导出工具、自检（`node tools/check.mjs`）、展示页生成 |
+| `tools/` | 导出工具、自检、展示页和 README 动图生成 |
 | `site/` | 展示页源码 |
+| `docs/` | README 用的标志和动图、交流群和赞助二维码 |
 
-`tools/check.mjs` 会渲染全部特效并和 `tools/golden.json` 里的逐帧摘要比对，改了代码导致画面变了 CI 就会报出来。
+</details>
 
-### Godot 版
+<details>
+<summary><b>自检：画面不会悄悄变</b></summary>
+
+`node tools/check.mjs` 会渲染全部特效和演示，和 `tools/golden.json` 里的逐帧摘要比对。改代码导致画面变了，CI 会直接报出来；画面是有意改的，就用 `node tools/check.mjs --update` 更新摘要。
+
+推到 `main` 后，GitHub Actions 自检、生成展示页并发布到 `gh-pages`；国内镜像每 10 分钟同步一次。README 里的动图用 `node tools/readme_media.mjs` 重新生成。
+
+</details>
+
+## Godot 版
 
 Jeff FX 1.x 是 Godot 4 插件（129 款特效），保留在 [`godot` 分支](https://github.com/jeffstudio-dev/Jeff-FX-forge/tree/godot)，v1.1 发布也还在。
 
-### 社区
+## 许可和致谢
+
+- 代码、特效预设和文档：[MIT](LICENSE)，Copyright (c) 2026 Jeff Studio。
+- 演示人物（武侠少年）是原创角色，由程序把三维骨架画成像素图，按 **CC0 1.0** 发布，随便用。
+- 一些特效参考了这些开源项目的做法（没有复制文件，代码独立编写）：[pixelfx](https://github.com/patch-gg/pixelfx)（粒子、烟花、命中火花、闪电、枪口火光、曳光弹、手雷）、[Sprite Fusion pixel-art VFX](https://www.spritefusion.com/pixel-art-vfx)（爆炸、枪口火光、命中、能量）、[Hollow Crown](https://github.com/rehan-remade/hollow-crown)（稻草人被打中的反应）。都是 MIT 许可，详见 [NOTICE.md](NOTICE.md)。
+
+<a id="support"></a>
+
+## ☕ 支持作者
+
+如果 Jeff FX 帮到了你，欢迎请作者喝杯咖啡，支持新特效的制作和后续维护。
+
+<a href="https://buymeacoffee.com/jeff.studio"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="在 Buy Me a Coffee 请作者喝杯咖啡" height="40"></a>
+
+在 [Buy Me a Coffee](https://buymeacoffee.com/jeff.studio) 上一次性赞助；在国内的话，用支付宝扫下面的码：
+
+<img src="docs/support/alipay.png" alt="支付宝赞助二维码" width="280">
+
+打开支付宝「扫一扫」，金额随意。手机上可以先保存图片，再在「扫一扫」里从相册选取。
+
+赞助完全自愿。点个 Star、[反馈问题](https://github.com/jeffstudio-dev/Jeff-FX-forge/issues)、把展示页分享给做游戏的朋友，一样是很大的支持。赞助不改变本项目的许可。
+
+## Star 历史
+
+<a href="https://www.star-history.com/#jeffstudio-dev/Jeff-FX-forge&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=jeffstudio-dev/Jeff-FX-forge&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=jeffstudio-dev/Jeff-FX-forge&type=Date">
+    <img alt="Star 历史曲线" src="https://api.star-history.com/svg?repos=jeffstudio-dev/Jeff-FX-forge&type=Date">
+  </picture>
+</a>
+
+<a id="community"></a>
+
+## 💬 交流群
 
 | 微信群 · Jeff Studio 内测群 | QQ 群 · Jeff Studio 插件 |
 |---|---|
-| 使用微信扫描下方二维码入群。 | 在 QQ 中搜索群号 **482858198**，或扫描下方二维码入群。 |
+| 用微信扫描下方二维码入群。 | 在 QQ 里搜索群号 **482858198**，或扫描下方二维码入群。 |
 | <a href="docs/community/wechat-group-20261129.png"><img src="docs/community/wechat-group-20261129.png" alt="Jeff Studio 内测微信群二维码" width="280"></a> | <a href="docs/community/qq-group.png"><img src="docs/community/qq-group.png" alt="Jeff Studio 插件 QQ 群二维码，群号 482858198" width="280"></a> |
 
-微信二维码过期的话，先通过 QQ 群联系获取新的入群方式。
-
-### 许可
-
-[MIT](LICENSE)。参考过的开源项目见 [NOTICE.md](NOTICE.md)。
-
----
-
-## English
-
-### What's inside
-
-| Category | Effects |
-|---|---|
-| Wuxia & Ninja (11) | Soaring Dragon, Twin Dragons, Dragon Claw, Kunai, Triple Shuriken, Lightning Shuriken, Dart, Dart Volley, Lightning Lunge, Wind Blade Orb, Taiji Formation |
-| Heavy Firepower (4) | Bullet Storm Gatling, Blaze Grenade, Frost Grenade, Thunder Grenade |
-| Fireworks (16) | Sphere, Willow, Palm, Ring, Saturn, Crossette, Multi-break, Crackle, Strobe, Heart, Star, Smiley, Text, Ground Fountain, Fan Volley, Waterfall |
-
-Every effect is a preset: canvas, timing, palettes and a few layers of modules (particles, light, rays, dragon, thrown weapons…) with their parameters. Everything can be changed, and the same seed always draws the same pixels.
-
-### In the browser
-
-Open the [showcase](https://jeffstudio-dev.github.io/Jeff-FX-forge/) and click any effect to tune parameters, palettes and the seed, slow it down, zoom in, and download a sprite sheet (transparent PNG + Aseprite-style JSON with frame durations, fps and the pivot). "Copy share link" puts your settings in the URL. The shuriken, darts, lightning lunge and wind blade orb are played by a demo hero on a straw target; switch it off to see the effect alone.
-
-### In JavaScript
-
-No dependencies; works in browsers and Node. Copy `src/` into your project or import it from the showcase:
-
-```js
-import { list, makeJob } from "https://jeffstudio-dev.github.io/Jeff-FX-forge/src/index.js";
-
-const job = makeJob("grenade_frost", { globals: { seed: 7 } });
-const { pixels } = job.frame(10); // Uint8ClampedArray, RGBA, job.w × job.h
-```
-
-Overrides: `{ globals: {...}, layers: { 0: { params: {...} } } }`, or take a preset with `get(id)`, change it and pass it to `makeJob`.
-
-### Demo: hero and straw target
-
-`renderDemo(id, overrides)` has the demo hero (a wuxia youth) use the effect on a straw target: he charges, strikes or dashes, and the target rocks, flashes, takes the element's tint and sheds straw. Available for Triple Shuriken, Lightning Shuriken, Dart, Dart Volley, Lightning Lunge and Wind Blade Orb (`SHOWS`, or check with `hasDemo(id)`). It is for showing the effect; the effect itself and exported sheets never include the hero.
-
-```js
-import { renderDemo } from "./src/index.js";
-
-const d = renderDemo("feibiao_volley");
-// d.w × d.h, d.frames[i] is RGBA, d.ms[i] its milliseconds, d.feet where the hero stands
-```
-
-### From the command line
-
-```bash
-node tools/render.mjs --list
-node tools/render.mjs dragon_claw --seed 3 --out out/dragon_claw
-node tools/render.mjs firework_heart --frames
-```
-
-Sheets import into Godot, Unity, GameMaker and Phaser: nearest-neighbor filtering, no compression, pivot from `meta.jeff_fx.pivot`, fps from `meta.jeff_fx.fps`.
-
-### Godot version
-
-Jeff FX 1.x, the Godot 4 plugin with 129 effects, lives on the [`godot` branch](https://github.com/jeffstudio-dev/Jeff-FX-forge/tree/godot); the v1.1 release is unchanged.
-
-### License
-
-[MIT](LICENSE). Credits for the open-source projects that inspired some techniques are in [NOTICE.md](NOTICE.md).
+微信二维码 **2026-12-06** 前有效（以微信提示为准）；过期的话，先进 QQ 群获取新的入群方式。
