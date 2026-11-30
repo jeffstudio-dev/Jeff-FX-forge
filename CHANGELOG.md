@@ -7,6 +7,8 @@
 - Showcase: wider layout (up to 1560 px), the sidebar keeps its links at the bottom left (community groups, GitHub, issues), transparent checkerboard behind every preview, hero and target in the previews and the tuning dialog (can be switched off), simpler stats, no how-to section.
   展示页：加宽到 1560 像素，左栏底部固定交流群、GitHub、问题反馈；预览一律透明棋盘格底；上面 6 款的预览和调参弹窗里有人物和稻草人（可以关掉）。
 - CI uses actions/checkout, setup-node and setup-python v7 (Node 24).
+- The showcase build adds a version query (`?v=…`) to every stylesheet and script, so after an update browsers never mix in files cached from the previous build.
+  展示页的样式和脚本地址都带上版本号，更新后浏览器不会再混用上一版的缓存文件。
 
 ## 2.0.0 · 2026-11-29
 
