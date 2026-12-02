@@ -139,7 +139,7 @@ docs/                  图文说明、截图与验证摘要
 
 | 微信群 · Jeff Studio 内测群 | QQ 二群 · Jeff Studio 插件 |
 |---|---|
-| 使用微信扫描下方二维码入群。 | 一群已满，请在 QQ 中搜索二群群号 **679543950** 入群。 |
-| <a href="docs/community/wechat-group-20261123.png"><img src="docs/community/wechat-group-20261123.png" alt="Jeff Studio 内测微信群二维码，2026 年 11 月 30 日前有效" width="280"></a> | 群号 **679543950** |
+| 使用微信扫描下方二维码入群。 | 一群已满，请扫描下方二维码，或在 QQ 中搜索二群群号 **679543950** 入群。 |
+| <a href="docs/community/wechat-group-20261129.png"><img src="docs/community/wechat-group-20261129.png" alt="Jeff Studio 内测微信群二维码，2026 年 12 月 6 日前有效" width="280"></a> | <a href="docs/community/qq-group-2.jpg"><img src="docs/community/qq-group-2.jpg" alt="Jeff Studio 二群 QQ 二维码，群号 679543950" width="280"></a> |
 
-微信图片标注二维码在 **2026 年 11 月 30 日前有效**；若扫码失效，可先通过 QQ 群联系获取新的入群方式。
+微信图片标注二维码在 **2026 年 12 月 6 日前有效**；若扫码失效，可先通过 QQ 群联系获取新的入群方式。
