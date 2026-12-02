@@ -2,7 +2,7 @@
 import * as FX from "./src/index.js";
 import { isShown } from "./src/core/visibility.js";
 import { GROUP_NAMES } from "./src/core/globals.js";
-import MEDIA, { HERO, COMMUNITY } from "./media/media.js";
+import MEDIA, { HERO, COMMUNITY, SUPPORT } from "./media/media.js";
 import { T } from "./i18n.js";
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -12,7 +12,7 @@ const el = (tag, props = {}, ...kids) => {
   for (const k of kids) e.append(k);
   return e;
 };
-let lang = document.documentElement.dataset.lang || "zh";
+let lang = document.documentElement.dataset.lang || "en";
 const tr = (k) => (T[k] ? T[k][lang === "zh" ? 0 : 1] : k);
 const nm = (o) => (lang === "zh" ? o.name : o.name_en || o.name);
 const pick = (o, k) => (lang === "zh" ? o[k] : o[k + "_en"] || o[k]);
@@ -67,21 +67,31 @@ fetch("https://api.github.com/repos/jeffstudio-dev/Jeff-FX-forge").then((r) => r
   if (j.stargazers_count != null) $(".stars").textContent = "★ " + j.stargazers_count;
 }).catch(() => {});
 
-// ---------------------------------------------------------------- community menu (bottom of the sidebar)
-const follow = $("#follow");
-function showFollow(on) {
-  follow.classList.toggle("open", on);
-  $("#followBtn").setAttribute("aria-expanded", String(on));
+// ---------------------------------------------------------------- dropdown menus: community + support (sidebar), support (top bar)
+const menus = $$(".follow");
+function showMenu(m, on) {
+  m.classList.toggle("open", on);
+  m.querySelector("[aria-expanded]").setAttribute("aria-expanded", String(on));
 }
-function loadQr() { // the WeChat code is fetched only when the menu is first opened
-  const img = $("#wechatQr");
-  if (!img.getAttribute("src") && COMMUNITY && COMMUNITY.wechat) img.src = COMMUNITY.wechat;
+function loadImgs(m) { // QR codes are fetched only when their menu is first opened
+  m.querySelectorAll("img[data-src]").forEach((img) => { if (img.dataset.src && !img.getAttribute("src")) img.src = img.dataset.src; });
 }
-if (!COMMUNITY || !COMMUNITY.wechat) $("#wechatRow").hidden = true;
-follow.addEventListener("mouseenter", loadQr);
-$("#followBtn").addEventListener("click", (ev) => { ev.stopPropagation(); loadQr(); showFollow(!follow.classList.contains("open")); });
-document.addEventListener("click", (ev) => { if (!follow.contains(ev.target)) showFollow(false); });
-document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") showFollow(false); });
+if (COMMUNITY && COMMUNITY.wechat) $("#wechatQr").dataset.src = COMMUNITY.wechat; else $("#wechatRow").hidden = true;
+$$("[data-alipay]").forEach((row) => {
+  if (SUPPORT && SUPPORT.alipay) row.querySelector("img").dataset.src = SUPPORT.alipay; else row.hidden = true;
+});
+for (const m of menus) {
+  m.addEventListener("mouseenter", () => loadImgs(m));
+  m.querySelector("[aria-expanded]").addEventListener("click", (ev) => {
+    ev.stopPropagation();
+    loadImgs(m);
+    const on = !m.classList.contains("open");
+    menus.forEach((x) => showMenu(x, false));
+    showMenu(m, on);
+  });
+}
+document.addEventListener("click", (ev) => menus.forEach((m) => { if (!m.contains(ev.target)) showMenu(m, false); }));
+document.addEventListener("keydown", (ev) => { if (ev.key === "Escape") menus.forEach((m) => showMenu(m, false)); });
 $("#qqCopy").addEventListener("click", () => copyText("679543950"));
 
 // ---------------------------------------------------------------- hero stack

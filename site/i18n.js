@@ -14,6 +14,8 @@ export const T = {
   star: ["收藏 GitHub", "Star on GitHub"], issues: ["问题反馈", "Report an issue"],
   community: ["交流群", "Community"], joinUs: ["加入交流群", "Join the community"], qqGroup: ["QQ 二群", "QQ group 2"], copyNum: ["复制", "Copy"],
   wechatGroup: ["微信群 · 扫码加入", "WeChat group · scan"], qrNote: ["微信二维码 7 天一换，过期了先加 QQ 群。", "The WeChat code changes weekly. If it has expired, join the QQ group first."],
+  supportAuthor: ["支持作者", "Support the author"], supportShort: ["赞助", "Support"],
+  alipayScan: ["支付宝 · 扫码", "Alipay · scan"], supportNote: ["赞助完全自愿；点个 Star、反馈问题一样是支持。", "Entirely optional. A star or an issue report helps just as much."],
   qqFoot: ["QQ 二群 679543950", "QQ group 2 679543950"],
   libTitle: ["特效库", "Effect Library"], libSub: ["点开任意一款，在网页里实时调参数、换配色，再导出精灵图。", "Open any effect to tune it live, recolor it and export a sprite sheet."],
   statFx: ["特效", "effects"],
