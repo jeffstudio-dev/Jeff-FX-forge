@@ -1,0 +1,31 @@
+// Parameter table of the Burst module（射线爆发）. Format: see core/params.js.
+
+export default {
+  id: "burst",
+  name: "射线爆发",
+  name_en: "Burst",
+  description: "打击火花、星形闪光",
+  directional: true,
+  keepTiny: false,
+  ditherApplies: true,
+  layerDefaults: {},
+  layerRules: {},
+  params: [
+    {"id": "rays", "kind": "int", "label": "射线数", "label_en": "Rays", "default": 8, "group": "shape", "tip": "向外射出的尖刺数量", "min": 2, "max": 32, "step": 1},
+    {"id": "length", "kind": "num", "label": "射线长度", "label_en": "Ray Length", "default": 22.0, "group": "shape", "unit": "px", "scale": true, "min": 2.0, "max": 200.0, "step": 0.5},
+    {"id": "width", "kind": "num", "label": "射线宽度", "label_en": "Ray Width", "default": 4.0, "group": "shape", "tip": "射线根部的粗细", "unit": "px", "scale": true, "min": 1.0, "max": 40.0, "step": 0.5},
+    {"id": "spread", "kind": "num", "label": "扩散角", "label_en": "Spread", "default": 360.0, "group": "shape", "tip": "360 = 四面八方；小于 360 时朝「方向」喷出", "unit": "°", "min": 10.0, "max": 360.0, "step": 1.0},
+    {"id": "length_random", "kind": "num", "label": "长短不一", "label_en": "Length Random", "default": 0.45, "group": "shape", "min": 0.0, "max": 1.0, "step": 0.01},
+    {"id": "angle_random", "kind": "num", "label": "角度随机", "label_en": "Angle Random", "default": 0.35, "group": "shape", "min": 0.0, "max": 1.0, "step": 0.01},
+    {"id": "alternate", "kind": "num", "label": "长短交替", "label_en": "Alternate", "default": 0.4, "group": "shape", "tip": "相邻射线一长一短的程度", "min": 0.0, "max": 1.0, "step": 0.01},
+    {"id": "inner", "kind": "num", "label": "中心留空", "label_en": "Inner Gap", "default": 0.15, "group": "shape", "tip": "射线从离中心多远的地方开始", "min": 0.0, "max": 1.0, "step": 0.01},
+    {"id": "easing", "kind": "enum", "label": "速度曲线", "label_en": "Easing", "default": "out_expo", "group": "motion", "options": [["linear", "匀速", "Linear"], ["out_quad", "缓出", "Ease Out"], ["out_cubic", "强缓出", "Strong Ease Out"], ["out_expo", "爆发", "Burst"], ["in_quad", "缓入", "Ease In"], ["in_out", "缓入缓出", "Ease In Out"], ["out_back", "回弹", "Back"]]},
+    {"id": "ray_time", "kind": "num", "label": "射线时长", "label_en": "Ray Time", "default": 0.85, "group": "motion", "tip": "射线从射出到消失占图层时长的比例", "min": 0.2, "max": 1.0, "step": 0.01},
+    {"id": "detach", "kind": "num", "label": "脱离中心", "label_en": "Detach", "default": 0.75, "group": "motion", "tip": "射线根部离开中心的程度：越大越像飞散的火花", "min": 0.0, "max": 1.0, "step": 0.01},
+    {"id": "flash", "kind": "enum", "label": "中心闪光", "label_en": "Flash", "default": "star", "group": "detail", "options": [["star", "四角星", "Star"], ["disc", "圆形", "Disc"], ["diamond", "菱形", "Diamond"], ["none", "无", "None"]]},
+    {"id": "flash_size", "kind": "num", "label": "闪光大小", "label_en": "Flash Size", "default": 9.0, "group": "detail", "unit": "px", "scale": true, "min": 0.0, "max": 80.0, "step": 0.5, "hide_if": ["flash", "none"]},
+    {"id": "flash_time", "kind": "num", "label": "闪光时长", "label_en": "Flash Time", "default": 0.35, "group": "detail", "min": 0.05, "max": 1.0, "step": 0.01, "hide_if": ["flash", "none"]},
+    {"id": "light", "kind": "num", "label": "闪光照明", "label_en": "Flash Light", "default": 0.0, "group": "detail", "tip": "闪光同时向四周打出一圈叠加光，随闪光一起迅速熄灭", "min": 0.0, "max": 1.0, "step": 0.01},
+    {"id": "light_size", "kind": "num", "label": "照明半径", "label_en": "Light Radius", "default": 24.0, "group": "detail", "unit": "px", "scale": true, "min": 2.0, "max": 160.0, "step": 0.5, "hide_if": ["light", 0.0]},
+  ],
+};
