@@ -9,7 +9,7 @@
 # Jeff FX
 
 **Open-source pixel-art battle effects in plain JavaScript.**<br>
-31 effects (wuxia & ninja moves, heavy firepower, fireworks). Tune them live in the browser and export sprite sheets for any engine.
+33 effects (wuxia & ninja moves, heavy firepower, fireworks, magic). Tune them live in the browser and export sprite sheets for any engine.
 
 <a href="#support"><img src="https://img.shields.io/badge/%E2%98%95%20Support%20the%20author-d9f45f?style=for-the-badge" alt="☕ Support the author" height="32"></a>
 
@@ -84,7 +84,7 @@ node tools/render.mjs grenade_frost --seed 7
 
 ## Effect library
 
-31 effects in three categories; search, filter and tune all of them in the
+33 effects in four categories; search, filter and tune all of them in the
 [showcase](https://jeffstudio-dev.github.io/Jeff-FX-forge/). The id under each one goes straight into `makeJob` or
 `tools/render.mjs`.
 
@@ -108,13 +108,14 @@ node tools/render.mjs grenade_frost --seed 7
 </table>
 
 <details>
-<summary><b>All 31 effects and their ids</b></summary>
+<summary><b>All 33 effects and their ids</b></summary>
 
 | Category | Effects |
 |---|---|
 | Wuxia & Ninja (11) | Soaring Dragon `flying_dragon` · Twin Dragons `double_dragon` · Dragon Claw `dragon_claw` · Kunai `kunai` · Triple Shuriken `shuriken` · Lightning Shuriken `shuriken_lightning` · Dart `feibiao` · Dart Volley `feibiao_volley` · Lightning Lunge `lightning_lunge` · Wind Blade Orb `wind_blade_orb` · Taiji Formation `taiji_formation` |
 | Heavy Firepower (4) | Bullet Storm Gatling `gatling_storm` · Blaze Grenade `grenade_blaze` · Frost Grenade `grenade_frost` · Thunder Grenade `grenade_thunder` |
 | Fireworks (16) | Sphere `firework_sphere` · Willow `firework_willow` · Palm `firework_palm` · Ring `firework_ring` · Saturn `firework_saturn` · Crossette `firework_crossette` · Multi-break `firework_multibreak` · Crackle `firework_crackle` · Strobe `firework_strobe` · Heart `firework_heart` · Star `firework_star` · Smiley `firework_smile` · Text `firework_text` · Ground Fountain `firework_fountain` · Fan Volley `firework_fan` · Waterfall `firework_waterfall` |
+| Magic (2) | Bipolar Void `bipolar_void` · Angel Guard `angel_guard` |
 
 `node tools/render.mjs --list` prints them too.
 

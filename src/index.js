@@ -12,7 +12,9 @@ import { GLOBAL_DEFS, LAYER_DEFS, GROUP_NAMES } from "./core/globals.js";
 import { PALETTES, THEMES, themeSlots } from "./core/palette.js";
 import { composeDemo, hasDemo, SHOWS } from "./stage/demo.js";
 
+import angelGuard from "./modules/angel_guard.js";
 import anqi from "./modules/anqi.js";
+import bipolarVoid from "./modules/bipolar_void.js";
 import burst from "./modules/burst.js";
 import dragon from "./modules/dragon.js";
 import dragonClaw from "./modules/dragon_claw.js";
@@ -29,20 +31,22 @@ import windOrb from "./modules/wind_orb.js";
 import wuxia from "./presets/wuxia.js";
 import heavy from "./presets/heavy.js";
 import fireworks from "./presets/fireworks.js";
+import magic from "./presets/magic.js";
 
 export const VERSION = "2.1.0";
 
 export const MODULES = Object.fromEntries(
-  [particles, burst, light, ring, glyph, anqi, lightningThrust, windOrb, taiji, dragon, dragonClaw, gatling, grenade].map((m) => [m.id, m]),
+  [particles, burst, light, ring, glyph, anqi, lightningThrust, windOrb, taiji, dragon, dragonClaw, gatling, grenade, bipolarVoid, angelGuard].map((m) => [m.id, m]),
 );
 
 export const CATEGORIES = [
   { id: "wuxia", name: "武侠与忍术", name_en: "Wuxia & Ninja" },
   { id: "heavy", name: "重火力", name_en: "Heavy Firepower" },
   { id: "fireworks", name: "烟花", name_en: "Fireworks" },
+  { id: "magic", name: "魔法", name_en: "Magic" },
 ];
 
-export const EFFECTS = [...wuxia, ...heavy, ...fireworks];
+export const EFFECTS = [...wuxia, ...heavy, ...fireworks, ...magic];
 const BY_ID = new Map(EFFECTS.map((e) => [e.id, e]));
 
 // All effects, or the ones in one category.
