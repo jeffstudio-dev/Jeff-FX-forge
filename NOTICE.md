@@ -20,7 +20,7 @@ The dragon-claw pixel map in `src/data/dragon_claw_map.js` was traced from an or
 Several effects follow techniques and recipes from these open-source projects. No files were copied; the code was written independently for this library.
 
 - [pixelfx](https://github.com/patch-gg/pixelfx) — MIT License, Copyright (c) 2026 Patch, Hugo Duprez.
-  Particles and fireworks, hit sparks, zigzag / crackle lightning, muzzle flashes, tracers, grenade sprite turning and scorch marks.
+  Particles and fireworks, hit sparks, zigzag / crackle lightning, muzzle flashes, tracers, grenade sprite turning, scorch marks, and the Angel Guard sanctuary concept (`angel_guard`).
 - [Sprite Fusion pixel-art VFX](https://www.spritefusion.com/pixel-art-vfx) — MIT License, Copyright (c) 2026 Hugo Duprez.
   Recipes adapted for the explosion, muzzle flash, impact and energy effects.
 

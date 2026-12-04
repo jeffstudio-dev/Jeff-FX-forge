@@ -58,6 +58,7 @@ const GROUND = [f(0.36), f(0.33), f(0.42), f(0.7)];
 export const SHOWS = {
   lightning_lunge: { mode: "dash", at: "feet", from: 30, push: 3.4, element: "lightning" },
   wind_blade_orb: { mode: "cast", at: "palm", charge_at: "orb", from: 69, target: 200, push: 3.2 },
+  bipolar_void: { mode: "cast", at: "feet", from: 71, target: 188, push: 4.0, element: "shadow" },
   shuriken: { mode: "throw", at: "palm", push: 1.6 },
   shuriken_lightning: { mode: "throw", at: "palm", push: 2.8, element: "lightning" },
   feibiao: { mode: "throw", at: "palm", push: 2.0 },

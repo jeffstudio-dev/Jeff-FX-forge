@@ -9,7 +9,7 @@
 # Jeff FX
 
 **开源的像素战斗特效，纯 JavaScript。**<br>
-武侠与忍术、重火力、烟花共 31 款，在网页里实时调参数，导出精灵图放进你的游戏。
+武侠与忍术、重火力、烟花、魔法共 33 款，在网页里实时调参数，导出精灵图放进你的游戏。
 
 <a href="#support"><img src="https://img.shields.io/badge/%E2%98%95%20%E6%94%AF%E6%8C%81%E4%BD%9C%E8%80%85-d9f45f?style=for-the-badge" alt="☕ 支持作者" height="32"></a>
 
@@ -75,7 +75,7 @@ node tools/render.mjs grenade_frost --seed 7
 
 ## 特效库
 
-三个大类共 31 款，都能在[展示页](https://jeffstudio-dev.github.io/Jeff-FX-forge/)里搜索、筛选、调参数。下面每格的 id 可以直接交给 `makeJob` 或 `tools/render.mjs`。
+四个大类共 33 款，都能在[展示页](https://jeffstudio-dev.github.io/Jeff-FX-forge/)里搜索、筛选、调参数。下面每格的 id 可以直接交给 `makeJob` 或 `tools/render.mjs`。
 
 <table>
 <tr>
@@ -97,10 +97,11 @@ node tools/render.mjs grenade_frost --seed 7
 </table>
 
 <details>
-<summary><b>全部 31 款和它们的 id</b></summary>
+<summary><b>全部 33 款和它们的 id</b></summary>
 
 | 大类 | 特效 |
 |---|---|
+| 魔法（2） | 双极黑洞 `bipolar_void` · 天使守护 `angel_guard` |
 | 武侠与忍术（11） | 飞龙在天 `flying_dragon` · 双龙取水 `double_dragon` · 龙爪手 `dragon_claw` · 苦无 `kunai` · 手里剑·三连掷 `shuriken` · 雷光手里剑 `shuriken_lightning` · 飞镖 `feibiao` · 飞镖·三连发 `feibiao_volley` · 雷光突刺 `lightning_lunge` · 风刃旋丸 `wind_blade_orb` · 太极阵法 `taiji_formation` |
 | 重火力（4） | 弹雨加特林 `gatling_storm` · 烈焰手雷 `grenade_blaze` · 霜冻手雷 `grenade_frost` · 雷暴手雷 `grenade_thunder` |
 | 烟花（16） | 球形 `firework_sphere` · 垂柳 `firework_willow` · 棕榈 `firework_palm` · 圆环 `firework_ring` · 土星 `firework_saturn` · 十字分裂 `firework_crossette` · 千轮 `firework_multibreak` · 碎裂 `firework_crackle` · 频闪 `firework_strobe` · 心形 `firework_heart` · 星形 `firework_star` · 笑脸 `firework_smile` · 文字 `firework_text` · 地面喷泉 `firework_fountain` · 扇形齐射 `firework_fan` · 瀑布垂落 `firework_waterfall` |
