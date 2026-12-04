@@ -16,7 +16,7 @@ const root = path.resolve(path.dirname(decodeURIComponent(new URL(import.meta.ur
 const dist = path.join(root, "dist");
 const python = process.env.PYTHON || "python3";
 // effects on the stacked hero cards (their animation starts at the busiest frame, so a card never shows an empty frame)
-const HERO = ["flying_dragon", "lightning_lunge", "grenade_blaze", "firework_heart"];
+const HERO = ["bipolar_void", "angel_guard", "flying_dragon", "lightning_lunge"];
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(path.join(dist, "media"), { recursive: true });

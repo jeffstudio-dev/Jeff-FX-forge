@@ -112,10 +112,10 @@ node tools/render.mjs grenade_frost --seed 7
 
 | Category | Effects |
 |---|---|
+| Magic (2) | Bipolar Void `bipolar_void` · Angel Guard `angel_guard` |
 | Wuxia & Ninja (11) | Soaring Dragon `flying_dragon` · Twin Dragons `double_dragon` · Dragon Claw `dragon_claw` · Kunai `kunai` · Triple Shuriken `shuriken` · Lightning Shuriken `shuriken_lightning` · Dart `feibiao` · Dart Volley `feibiao_volley` · Lightning Lunge `lightning_lunge` · Wind Blade Orb `wind_blade_orb` · Taiji Formation `taiji_formation` |
 | Heavy Firepower (4) | Bullet Storm Gatling `gatling_storm` · Blaze Grenade `grenade_blaze` · Frost Grenade `grenade_frost` · Thunder Grenade `grenade_thunder` |
 | Fireworks (16) | Sphere `firework_sphere` · Willow `firework_willow` · Palm `firework_palm` · Ring `firework_ring` · Saturn `firework_saturn` · Crossette `firework_crossette` · Multi-break `firework_multibreak` · Crackle `firework_crackle` · Strobe `firework_strobe` · Heart `firework_heart` · Star `firework_star` · Smiley `firework_smile` · Text `firework_text` · Ground Fountain `firework_fountain` · Fan Volley `firework_fan` · Waterfall `firework_waterfall` |
-| Magic (2) | Bipolar Void `bipolar_void` · Angel Guard `angel_guard` |
 
 `node tools/render.mjs --list` prints them too.
 

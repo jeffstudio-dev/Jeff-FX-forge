@@ -40,13 +40,13 @@ export const MODULES = Object.fromEntries(
 );
 
 export const CATEGORIES = [
+  { id: "magic", name: "魔法", name_en: "Magic" },
   { id: "wuxia", name: "武侠与忍术", name_en: "Wuxia & Ninja" },
   { id: "heavy", name: "重火力", name_en: "Heavy Firepower" },
   { id: "fireworks", name: "烟花", name_en: "Fireworks" },
-  { id: "magic", name: "魔法", name_en: "Magic" },
 ];
 
-export const EFFECTS = [...wuxia, ...heavy, ...fireworks, ...magic];
+export const EFFECTS = [...magic, ...wuxia, ...heavy, ...fireworks];
 const BY_ID = new Map(EFFECTS.map((e) => [e.id, e]));
 
 // All effects, or the ones in one category.
