@@ -245,6 +245,6 @@ Jeff FX 1.x 是 Godot 4 插件（129 款特效），保留在 [`godot` 分支](h
 | 微信群 · Jeff Studio 内测群 | QQ 二群 · Jeff Studio 插件 |
 |---|---|
 | 用微信扫描下方二维码入群。 | 一群已满，请扫描下方二维码，或在 QQ 里搜索二群群号 **679543950** 入群。 |
-| <a href="docs/community/wechat-group-20261129.png"><img src="docs/community/wechat-group-20261129.png" alt="Jeff Studio 内测微信群二维码" width="280"></a> | <a href="docs/community/qq-group-2.jpg"><img src="docs/community/qq-group-2.jpg" alt="Jeff Studio 二群 QQ 二维码，群号 679543950" width="280"></a> |
+| <a href="docs/community/wechat-group-20261209.png"><img src="docs/community/wechat-group-20261209.png" alt="Jeff Studio 内测微信群二维码" width="280"></a> | <a href="docs/community/qq-group-2.jpg"><img src="docs/community/qq-group-2.jpg" alt="Jeff Studio 二群 QQ 二维码，群号 679543950" width="280"></a> |
 
-微信二维码 **2026-12-06** 前有效（以微信提示为准）；过期的话，先进 QQ 群获取新的入群方式。
+微信二维码 **2026-12-16** 前有效（以微信提示为准）；过期的话，先进 QQ 群获取新的入群方式。

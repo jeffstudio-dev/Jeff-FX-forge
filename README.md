@@ -273,7 +273,7 @@ sharing the showcase with game-dev friends helps just as much. Sponsorship does 
 | WeChat · Jeff Studio beta group | QQ group 2 · Jeff Studio plugins |
 |---|---|
 | Scan the QR code below with WeChat. | Group 1 is full. Scan the QR code below, or search for group 2, **679543950**, in QQ. |
-| <a href="docs/community/wechat-group-20261129.png"><img src="docs/community/wechat-group-20261129.png" alt="Jeff Studio beta WeChat group QR code" width="280"></a> | <a href="docs/community/qq-group-2.jpg"><img src="docs/community/qq-group-2.jpg" alt="Jeff Studio group 2 QQ QR code, group 679543950" width="280"></a> |
+| <a href="docs/community/wechat-group-20261209.png"><img src="docs/community/wechat-group-20261209.png" alt="Jeff Studio beta WeChat group QR code" width="280"></a> | <a href="docs/community/qq-group-2.jpg"><img src="docs/community/qq-group-2.jpg" alt="Jeff Studio group 2 QQ QR code, group 679543950" width="280"></a> |
 
-The WeChat QR code is valid before **2026-12-06** (subject to WeChat's notice). If it has expired, join the QQ group
+The WeChat QR code is valid before **2026-12-16** (subject to WeChat's notice). If it has expired, join the QQ group
 for the latest way in.
