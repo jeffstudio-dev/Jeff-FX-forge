@@ -3,7 +3,8 @@
 // A condition is [id, value]; a condition can also be a list of conditions that must all hold.
 // value: a list = any of them; {">": x}, {"<": x}, {"!=": x}.
 // id: "global.xxx" (a global), "param.xxx" (this layer's module parameter), "any_layer.xxx" (any visible layer),
-//     "@directional" (any layer follows the global direction), "@ditherable" (any layer is affected by dither).
+//     "@directional" (any layer follows the global direction), "@ditherable" (any layer is affected by dither),
+//     "@paletted" (not every visible layer brings its own colors: palettes, dither and outline matter).
 
 import { LAYER_DEFS } from "./globals.js";
 
@@ -25,6 +26,11 @@ export function isShown(preset, modules, d, scope, layer) {
 export function anyDirectional(preset, modules) {
   const follow = layerDef("follow_dir");
   return preset.layers.some((l, i) => l.enabled && isShown(preset, modules, follow, "layer", i) && l.follow_dir);
+}
+
+export function anyPaletted(preset, modules) {
+  const on = preset.layers.filter((l) => l.enabled);
+  return !(on.length && on.every((l) => modules[l.module]?.directColor));
 }
 
 export function anyDitherable(preset, modules) {
@@ -50,6 +56,7 @@ function hitCond(preset, modules, cond, scope, layer) {
   const want = cond[1];
   if (id === "@directional") return anyDirectional(preset, modules) === !!want;
   if (id === "@ditherable") return anyDitherable(preset, modules) === !!want;
+  if (id === "@paletted") return anyPaletted(preset, modules) === !!want;
   if (id.startsWith("any_layer.")) {
     id = id.slice(10);
     const lscope = layerDef(id) ? "layer" : "param";

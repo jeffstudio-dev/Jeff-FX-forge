@@ -15,12 +15,22 @@ The dragon-claw pixel map in `src/data/dragon_claw_map.js` was traced from an or
 
 演示人物（武侠少年）是原创角色，由程序把三维骨架画成像素图，按 CC0 1.0 发布；稻草人由代码画出，按 MIT 发布，被打中的反应参考了 pixelfx 和 Hollow Crown（都是 MIT）。
 
+## Robots · 机器人
+
+The four robots (Boxy, Bean, Buzz and Beep, `src/robots/`) are original designs: small 3D models built from code and rendered
+into pixels by the library's own renderer. They are released under the MIT license like the rest of the library. Their
+two-buffer canvas (opaque color plus additive light, faded with a 4×4 ordered dither) follows the idea of pixelfx's painter
+(MIT, see below); the code was written for this library.
+
+四款机器人（方方、豆豆、嗡嗡、嘀嘀）是原创造型：由代码搭的立体小模型，用本库自己的渲染器画成像素，按 MIT 发布。
+颜色 + 叠加光的两层画布参考了 pixelfx 画笔的做法（MIT），代码为本库独立编写。
+
 ## pixelfx and Sprite Fusion
 
 Several effects follow techniques and recipes from these open-source projects. No files were copied; the code was written independently for this library.
 
 - [pixelfx](https://github.com/patch-gg/pixelfx) — MIT License, Copyright (c) 2026 Patch, Hugo Duprez.
-  Particles and fireworks, hit sparks, zigzag / crackle lightning, muzzle flashes, tracers, grenade sprite turning, scorch marks, and the Angel Guard sanctuary concept (`angel_guard`).
+  Particles and fireworks, hit sparks, zigzag / crackle lightning, muzzle flashes, tracers, grenade sprite turning, scorch marks, the Angel Guard sanctuary concept (`angel_guard`), and the robots' two-buffer canvas.
 - [Sprite Fusion pixel-art VFX](https://www.spritefusion.com/pixel-art-vfx) — MIT License, Copyright (c) 2026 Hugo Duprez.
   Recipes adapted for the explosion, muzzle flash, impact and energy effects.
 

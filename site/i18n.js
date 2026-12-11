@@ -2,8 +2,8 @@
 export const T = {
   theme: ["深色", "Dark"], themeLight: ["浅色", "Light"],
   h1a: ["逐帧调出来的，", "Hand-tuned, frame by frame:"], h1b: ["像素战斗特效", "pixel battle effects"],
-  sub: ["武侠招式、枪火手雷、夜空烟花，一帧一帧调到位。开源免费，在网页里调好参数、导出精灵图，直接放进你的游戏。",
-    "Martial-arts moves, gunfire and grenades, fireworks — tuned frame by frame. Free and open source: tweak them right here, export sprite sheets and drop them into your game."],
+  sub: ["武侠招式、枪火手雷、夜空烟花、小机器人，一帧一帧调到位。开源免费，在网页里调好参数、导出精灵图，直接放进你的游戏。",
+    "Martial-arts moves, gunfire and grenades, fireworks, little robots — tuned frame by frame. Free and open source: tweak them right here, export sprite sheets and drop them into your game."],
   flowSelf: ["自己从头画", "Draw it yourself"], flowRef: ["找参考", "find references"],
   flowDraw: ["逐帧画几十帧、调色、对节奏", "draw dozens of frames, color, time it"], flowGame: ["放进游戏", "into the game"],
   flowPick: ["挑一款", "pick one"], flowTune: ["调参数", "tune it"],

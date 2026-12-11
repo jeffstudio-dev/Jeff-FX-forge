@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.2.0 · 2026-12-11
+
+- Robots category: Boxy (`robot_boxy`) and Bean (`robot_bean`) walk, Buzz (`robot_buzz`) and Beep (`robot_beep`) hover.
+  Original designs, built as small 3D models and rendered into full-color hard pixels, so they really turn. Parameters:
+  turn, hue / saturation / lightness for the whole robot, plus stride and arm swing (Boxy, Bean), skids (Buzz), face and
+  jet length (Beep). How they're made: [docs/robots.md](docs/robots.md).
+  机器人大类：方方、豆豆走路，嗡嗡、嘀嘀悬停。原创造型，先搭立体模型再渲成全彩硬像素，能真的转身。可调朝向、整体色相 / 饱和度 / 明暗，
+  另有步幅和摆臂（方方、豆豆）、起落架（嗡嗡）、表情和喷火长度（嘀嘀）。制作流程和经验：[docs/robots_CN.md](docs/robots_CN.md)。
+- Core: a layer may bring its own colors (`Buffer.rgb`, copied by `Post.shadeRGB` without a palette). Nothing else uses
+  it, so every existing effect and demo renders the same pixels as before (`tools/check.mjs`).
+  核心：图层可以自带颜色（`Buffer.rgb`，合成时不查色板直接拷贝）。其他模块不用它，已有特效和演示的画面逐帧不变。
+- Global settings: new visibility condition `@paletted`; palettes, outline, cleanup, soft glow, scale and seed are hidden
+  when every visible layer brings its own colors. The module context carries the global light strength (`ctx.light`).
+  全局参数：所有可见图层都自带颜色时，色板、描边、清理、柔光、缩放、种子这些不起作用的参数不再显示。
+- `tools/readme_media.mjs` can draw only some of its animations (`node tools/readme_media.mjs robots`) and adds
+  `docs/readme/fx/robots.webp`.
+
 ## 2.1.0 · 2026-11-30
 
 - Demo stage: `renderDemo(id)` plays an effect by the demo hero on a straw target (Triple Shuriken, Lightning Shuriken, Dart, Dart Volley, Lightning Lunge, Wind Blade Orb). Byte-identical to the 1.x demo renderer; `tools/check.mjs` covers it.

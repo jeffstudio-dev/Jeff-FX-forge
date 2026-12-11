@@ -9,7 +9,7 @@
 # Jeff FX
 
 **开源的像素战斗特效，纯 JavaScript。**<br>
-武侠与忍术、重火力、烟花、魔法共 33 款，在网页里实时调参数，导出精灵图放进你的游戏。
+武侠与忍术、重火力、烟花、魔法、机器人共 37 款，在网页里实时调参数，导出精灵图放进你的游戏。
 
 <a href="#support"><img src="https://img.shields.io/badge/%E2%98%95%20%E6%94%AF%E6%8C%81%E4%BD%9C%E8%80%85-d9f45f?style=for-the-badge" alt="☕ 支持作者" height="32"></a>
 
@@ -19,20 +19,20 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/jeffstudio-dev/Jeff-FX-forge)](https://github.com/jeffstudio-dev/Jeff-FX-forge/stargazers)
 [![许可 MIT](https://img.shields.io/badge/%E8%AE%B8%E5%8F%AF-MIT-blue)](LICENSE)
-[![版本 2.1.0](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-2.1.0-d9f45f)](CHANGELOG.md)
+[![版本 2.2.0](https://img.shields.io/badge/%E7%89%88%E6%9C%AC-2.2.0-d9f45f)](CHANGELOG.md)
 [![自检](https://github.com/jeffstudio-dev/Jeff-FX-forge/actions/workflows/check.yml/badge.svg)](https://github.com/jeffstudio-dev/Jeff-FX-forge/actions/workflows/check.yml)
 [![JavaScript 零依赖](https://img.shields.io/badge/JavaScript-%E9%9B%B6%E4%BE%9D%E8%B5%96-f7df1e?logo=javascript&logoColor=black)](src/index.js)
 [![Godot 版在 godot 分支](https://img.shields.io/badge/Godot%204-godot%20%E5%88%86%E6%94%AF-478cbf?logo=godotengine&logoColor=white)](https://github.com/jeffstudio-dev/Jeff-FX-forge/tree/godot)
 
 <img src="./docs/readme/cover.webp" width="100%" alt="五款特效同时播放：飞龙在天、烈焰手雷、烟花·心形绽放、演示人物对着稻草人放雷光突刺、弹雨加特林">
 
-[**▶ 在展示页看全部 31 款**](https://jeffstudio-dev.github.io/Jeff-FX-forge/) · [**国内镜像**](https://jeffstudio.work/)
+[**▶ 在展示页看全部 37 款**](https://jeffstudio-dev.github.io/Jeff-FX-forge/) · [**国内镜像**](https://jeffstudio.work/)
 
 </div>
 
 ## 这是什么
 
-飞龙、暗器、雷光、手雷、加特林、烟花……每一款特效都由代码一帧一帧画出来，参数全部能改，**同一个种子永远画出同样的像素**。
+飞龙、暗器、雷光、手雷、加特林、烟花、小机器人……每一款特效都由代码一帧一帧画出来，参数全部能改，**同一个种子永远画出同样的像素**。
 
 它不是现成的图片或视频素材。每款特效是一份纯数据的「预设」：画布、时长、色板，再加上几层模块（粒子、光、冲击环、龙、暗器……）和它们的参数。渲染器按预设逐帧画出 RGBA 像素，所以你可以在网页里调好直接导出精灵图，也可以在自己的游戏里实时渲染。
 
@@ -45,8 +45,10 @@
 ## 最近更新
 
 > [!IMPORTANT]
-> ### 🥋 2026-11-30 · 2.1 演示人物和稻草人
-> 手里剑、飞镖、雷光突刺、风刃旋丸现在由演示人物对着稻草人放出来：人物蓄力、出招、冲刺，稻草人被打中会摇晃、闪白、按元素染色、飞出稻草。展示页加宽，预览一律用透明棋盘格底。
+> ### 🤖 2026-12-11 · 2.2 机器人
+> 四款原创小机器人：方方、豆豆迈着小短腿走路，背后的发条钥匙咔咔转；嗡嗡顶着双叶旋翼悬停；嘀嘀靠两侧等离子喷口悬停，屏幕上放像素表情。它们是先搭小小的立体模型、再渲成全彩硬像素的，所以能真的转身，一组色相 / 饱和度 / 明暗就能整体换色。[制作流程和经验](docs/robots_CN.md)。
+
+- **2026-11-30 · 2.1 演示人物和稻草人。** 手里剑、飞镖、雷光突刺、风刃旋丸由演示人物对着稻草人放出来，稻草人被打中会摇晃、闪白、飞出稻草。
 
 - **2026-11-29 · 2.0 改成纯 JavaScript。** 没有任何依赖，浏览器和 Node 都能跑；31 款和移植前的渲染器逐像素一致，每次提交 CI 都逐帧核对。
 - **Godot 插件（1.x）** 移到 [`godot` 分支](https://github.com/jeffstudio-dev/Jeff-FX-forge/tree/godot)，v1.1 发布还在。
@@ -75,7 +77,7 @@ node tools/render.mjs grenade_frost --seed 7
 
 ## 特效库
 
-四个大类共 33 款，都能在[展示页](https://jeffstudio-dev.github.io/Jeff-FX-forge/)里搜索、筛选、调参数。下面每格的 id 可以直接交给 `makeJob` 或 `tools/render.mjs`。
+五个大类共 37 款，都能在[展示页](https://jeffstudio-dev.github.io/Jeff-FX-forge/)里搜索、筛选、调参数。下面每格的 id 可以直接交给 `makeJob` 或 `tools/render.mjs`。
 
 <table>
 <tr>
@@ -94,10 +96,13 @@ node tools/render.mjs grenade_frost --seed 7
 <td align="center" width="50%"><b>烟花</b> · 垂柳绽放<br><img src="./docs/readme/fx/firework_willow.webp" width="100%" alt="垂柳绽放：金色长尾缓缓垂落"><br><sub><code>firework_willow</code>：金色长尾缓缓垂落，像柳条挂满夜空</sub></td>
 <td align="center" width="50%"><b>烟花</b> · 土星绽放<br><img src="./docs/readme/fx/firework_saturn.webp" width="100%" alt="土星绽放：紫色小球外面一圈金色光环"><br><sub><code>firework_saturn</code>：紫色小球外面飞出一圈压扁的金色光环</sub></td>
 </tr>
+<tr>
+<td align="center" colspan="2"><b>机器人</b> · 方方、豆豆、嗡嗡、嘀嘀<br><img src="./docs/readme/fx/robots.webp" width="100%" alt="四款小机器人：象牙白方盒发条机器人和铜皮圆顶发条机器人在走路，珊瑚红旋翼小飞蛋和屏幕脸喷气小球在悬停"><br><sub><code>robot_boxy</code> · <code>robot_bean</code> · <code>robot_buzz</code> · <code>robot_beep</code>：四款原创全彩立体像素小机器人，能真的转身；<a href="docs/robots_CN.md">制作流程和经验</a></sub></td>
+</tr>
 </table>
 
 <details>
-<summary><b>全部 33 款和它们的 id</b></summary>
+<summary><b>全部 37 款和它们的 id</b></summary>
 
 | 大类 | 特效 |
 |---|---|
@@ -105,6 +110,7 @@ node tools/render.mjs grenade_frost --seed 7
 | 武侠与忍术（11） | 飞龙在天 `flying_dragon` · 双龙取水 `double_dragon` · 龙爪手 `dragon_claw` · 苦无 `kunai` · 手里剑·三连掷 `shuriken` · 雷光手里剑 `shuriken_lightning` · 飞镖 `feibiao` · 飞镖·三连发 `feibiao_volley` · 雷光突刺 `lightning_lunge` · 风刃旋丸 `wind_blade_orb` · 太极阵法 `taiji_formation` |
 | 重火力（4） | 弹雨加特林 `gatling_storm` · 烈焰手雷 `grenade_blaze` · 霜冻手雷 `grenade_frost` · 雷暴手雷 `grenade_thunder` |
 | 烟花（16） | 球形 `firework_sphere` · 垂柳 `firework_willow` · 棕榈 `firework_palm` · 圆环 `firework_ring` · 土星 `firework_saturn` · 十字分裂 `firework_crossette` · 千轮 `firework_multibreak` · 碎裂 `firework_crackle` · 频闪 `firework_strobe` · 心形 `firework_heart` · 星形 `firework_star` · 笑脸 `firework_smile` · 文字 `firework_text` · 地面喷泉 `firework_fountain` · 扇形齐射 `firework_fan` · 瀑布垂落 `firework_waterfall` |
+| 机器人（4） | 方方 `robot_boxy` · 豆豆 `robot_bean` · 嗡嗡 `robot_buzz` · 嘀嘀 `robot_beep` |
 
 `node tools/render.mjs --list` 也会列出全部。
 
@@ -161,7 +167,7 @@ const d = renderDemo("feibiao_volley");
 ## 命令行
 
 ```bash
-node tools/render.mjs --list                                     # 列出全部 31 款
+node tools/render.mjs --list                                     # 列出全部 37 款
 node tools/render.mjs dragon_claw --seed 3 --out out/dragon_claw # 精灵图 PNG + JSON
 node tools/render.mjs firework_heart --frames                    # 每帧一张 PNG
 node tools/render.mjs kunai --flip --cols 10                     # 水平翻转，每行 10 帧
@@ -185,7 +191,8 @@ node tools/render.mjs kunai --flip --cols 10                     # 水平翻转�
 | `src/core/` | 渲染核心：随机数、画布、粒子、后期合成（描边、柔光、叠加光）、参数表 |
 | `src/modules/` | 特效模块（画什么、怎么动） |
 | `src/schema/` | 各模块的参数说明（名字、范围、显示条件） |
-| `src/presets/` | 31 款预设 |
+| `src/presets/` | 37 款预设 |
+| `src/robots/` | 机器人：立体像素渲染器和四款机器人（[制作流程和经验](docs/robots_CN.md)） |
 | `src/stage/` | 演示舞台：人物图集、稻草人、每款怎么演 |
 | `tools/` | 导出工具、自检、展示页和 README 动图生成 |
 | `site/` | 展示页源码 |
@@ -210,7 +217,8 @@ Jeff FX 1.x 是 Godot 4 插件（129 款特效），保留在 [`godot` 分支](h
 
 - 代码、特效预设和文档：[MIT](LICENSE)，Copyright (c) 2026 Jeff Studio。
 - 演示人物（武侠少年）是原创角色，由程序把三维骨架画成像素图，按 **CC0 1.0** 发布，随便用。
-- 一些特效参考了这些开源项目的做法（没有复制文件，代码独立编写）：[pixelfx](https://github.com/patch-gg/pixelfx)（粒子、烟花、命中火花、闪电、枪口火光、曳光弹、手雷）、[Sprite Fusion pixel-art VFX](https://www.spritefusion.com/pixel-art-vfx)（爆炸、枪口火光、命中、能量）、[Hollow Crown](https://github.com/rehan-remade/hollow-crown)（稻草人被打中的反应）。都是 MIT 许可，详见 [NOTICE.md](NOTICE.md)。
+- 四款机器人（方方、豆豆、嗡嗡、嘀嘀）是原创造型，由代码画出，和库的其他部分一样按 MIT 发布。
+- 一些特效参考了这些开源项目的做法（没有复制文件，代码独立编写）：[pixelfx](https://github.com/patch-gg/pixelfx)（粒子、烟花、命中火花、闪电、枪口火光、曳光弹、手雷，机器人用的颜色 + 叠加光两层画布）、[Sprite Fusion pixel-art VFX](https://www.spritefusion.com/pixel-art-vfx)（爆炸、枪口火光、命中、能量）、[Hollow Crown](https://github.com/rehan-remade/hollow-crown)（稻草人被打中的反应）。都是 MIT 许可，详见 [NOTICE.md](NOTICE.md)。
 
 <a id="support"></a>
 

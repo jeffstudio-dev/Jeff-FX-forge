@@ -27,16 +27,18 @@ import particles from "./modules/particles.js";
 import ring from "./modules/ring.js";
 import taiji from "./modules/taiji.js";
 import windOrb from "./modules/wind_orb.js";
+import robot from "./modules/robot.js";
 
 import wuxia from "./presets/wuxia.js";
 import heavy from "./presets/heavy.js";
 import fireworks from "./presets/fireworks.js";
 import magic from "./presets/magic.js";
+import robots from "./presets/robots.js";
 
-export const VERSION = "2.1.0";
+export const VERSION = "2.2.0";
 
 export const MODULES = Object.fromEntries(
-  [particles, burst, light, ring, glyph, anqi, lightningThrust, windOrb, taiji, dragon, dragonClaw, gatling, grenade, bipolarVoid, angelGuard].map((m) => [m.id, m]),
+  [particles, burst, light, ring, glyph, anqi, lightningThrust, windOrb, taiji, dragon, dragonClaw, gatling, grenade, bipolarVoid, angelGuard, robot].map((m) => [m.id, m]),
 );
 
 export const CATEGORIES = [
@@ -44,9 +46,10 @@ export const CATEGORIES = [
   { id: "wuxia", name: "武侠与忍术", name_en: "Wuxia & Ninja" },
   { id: "heavy", name: "重火力", name_en: "Heavy Firepower" },
   { id: "fireworks", name: "烟花", name_en: "Fireworks" },
+  { id: "robots", name: "机器人", name_en: "Robots" },
 ];
 
-export const EFFECTS = [...magic, ...wuxia, ...heavy, ...fireworks];
+export const EFFECTS = [...magic, ...wuxia, ...heavy, ...fireworks, ...robots];
 const BY_ID = new Map(EFFECTS.map((e) => [e.id, e]));
 
 // All effects, or the ones in one category.

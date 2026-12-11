@@ -9,7 +9,7 @@
 # Jeff FX
 
 **Open-source pixel-art battle effects in plain JavaScript.**<br>
-33 effects (wuxia & ninja moves, heavy firepower, fireworks, magic). Tune them live in the browser and export sprite sheets for any engine.
+37 effects (wuxia & ninja moves, heavy firepower, fireworks, magic, robots). Tune them live in the browser and export sprite sheets for any engine.
 
 <a href="#support"><img src="https://img.shields.io/badge/%E2%98%95%20Support%20the%20author-d9f45f?style=for-the-badge" alt="☕ Support the author" height="32"></a>
 
@@ -19,20 +19,20 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/jeffstudio-dev/Jeff-FX-forge)](https://github.com/jeffstudio-dev/Jeff-FX-forge/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Version 2.1.0](https://img.shields.io/badge/version-2.1.0-d9f45f)](CHANGELOG.md)
+[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-d9f45f)](CHANGELOG.md)
 [![Check](https://github.com/jeffstudio-dev/Jeff-FX-forge/actions/workflows/check.yml/badge.svg)](https://github.com/jeffstudio-dev/Jeff-FX-forge/actions/workflows/check.yml)
 [![JavaScript, no dependencies](https://img.shields.io/badge/JavaScript-no%20dependencies-f7df1e?logo=javascript&logoColor=black)](src/index.js)
 [![Godot version on the godot branch](https://img.shields.io/badge/Godot%204-godot%20branch-478cbf?logo=godotengine&logoColor=white)](https://github.com/jeffstudio-dev/Jeff-FX-forge/tree/godot)
 
 <img src="./docs/readme/cover.webp" width="100%" alt="Five effects playing at once: Soaring Dragon, Blaze Grenade, Heart firework, the demo hero using Lightning Lunge on a straw target, Bullet Storm Gatling">
 
-[**▶ See all 31 in the showcase**](https://jeffstudio-dev.github.io/Jeff-FX-forge/) · [**China mirror**](https://jeffstudio.work/)
+[**▶ See all 37 in the showcase**](https://jeffstudio-dev.github.io/Jeff-FX-forge/) · [**China mirror**](https://jeffstudio.work/)
 
 </div>
 
 ## What it is
 
-Dragons, thrown blades, lightning, grenades, a gatling gun, fireworks: every effect is drawn frame by frame by code.
+Dragons, thrown blades, lightning, grenades, a gatling gun, fireworks, little robots: every effect is drawn frame by frame by code.
 Every parameter can be changed, and **the same seed always draws the same pixels**.
 
 These are not stock images or video clips. Each effect is a preset made of plain data: canvas, timing, palettes, and a
@@ -49,10 +49,14 @@ own game.
 ## What's new
 
 > [!IMPORTANT]
-> ### 🥋 2026-11-30 · 2.1 Demo hero and straw target
-> The shuriken, darts, Lightning Lunge and Wind Blade Orb are now played by a demo hero on a straw target: the hero
-> charges, strikes or dashes, and the target rocks, flashes, takes the element's tint and sheds straw. The showcase is
-> wider and every preview sits on a transparent checkerboard.
+> ### 🤖 2026-12-11 · 2.2 Robots
+> Four original little robots: Boxy and Bean walk on stubby legs with a wind-up key turning on their backs, Buzz hovers
+> under a two-blade rotor, Beep hovers on two plasma jets with a pixel face on its screen. They are small 3D models
+> rendered into full-color hard pixels, so they really turn; recolor them with one hue / saturation / lightness set.
+> [How they're made](docs/robots.md).
+
+- **2026-11-30 · 2.1 Demo hero and straw target.** The shuriken, darts, Lightning Lunge and Wind Blade Orb are played by
+  a demo hero on a straw target that rocks, flashes and sheds straw.
 
 - **2026-11-29 · 2.0 Plain JavaScript.** No dependencies, runs in browsers and Node. All 31 effects match the renderer
   they were ported from pixel for pixel, and CI checks every frame on every commit.
@@ -84,7 +88,7 @@ node tools/render.mjs grenade_frost --seed 7
 
 ## Effect library
 
-33 effects in four categories; search, filter and tune all of them in the
+37 effects in five categories; search, filter and tune all of them in the
 [showcase](https://jeffstudio-dev.github.io/Jeff-FX-forge/). The id under each one goes straight into `makeJob` or
 `tools/render.mjs`.
 
@@ -105,10 +109,13 @@ node tools/render.mjs grenade_frost --seed 7
 <td align="center" width="50%"><b>Fireworks</b> · Willow<br><img src="./docs/readme/fx/firework_willow.webp" width="100%" alt="Willow firework: long golden trails drooping slowly"><br><sub><code>firework_willow</code>: long golden trails drooping like willow branches</sub></td>
 <td align="center" width="50%"><b>Fireworks</b> · Saturn<br><img src="./docs/readme/fx/firework_saturn.webp" width="100%" alt="Saturn firework: a purple ball inside a flat golden ring"><br><sub><code>firework_saturn</code>: a purple ball inside a flattened golden ring</sub></td>
 </tr>
+<tr>
+<td align="center" colspan="2"><b>Robots</b> · Boxy, Bean, Buzz, Beep<br><img src="./docs/readme/fx/robots.webp" width="100%" alt="Four little robots: an ivory wind-up box and a copper-domed wind-up robot walking, a coral rotor egg and a screen-faced jet ball hovering"><br><sub><code>robot_boxy</code> · <code>robot_bean</code> · <code>robot_buzz</code> · <code>robot_beep</code>: four original full-color 3D pixel robots that really turn; <a href="docs/robots.md">how they're made</a></sub></td>
+</tr>
 </table>
 
 <details>
-<summary><b>All 33 effects and their ids</b></summary>
+<summary><b>All 37 effects and their ids</b></summary>
 
 | Category | Effects |
 |---|---|
@@ -116,6 +123,7 @@ node tools/render.mjs grenade_frost --seed 7
 | Wuxia & Ninja (11) | Soaring Dragon `flying_dragon` · Twin Dragons `double_dragon` · Dragon Claw `dragon_claw` · Kunai `kunai` · Triple Shuriken `shuriken` · Lightning Shuriken `shuriken_lightning` · Dart `feibiao` · Dart Volley `feibiao_volley` · Lightning Lunge `lightning_lunge` · Wind Blade Orb `wind_blade_orb` · Taiji Formation `taiji_formation` |
 | Heavy Firepower (4) | Bullet Storm Gatling `gatling_storm` · Blaze Grenade `grenade_blaze` · Frost Grenade `grenade_frost` · Thunder Grenade `grenade_thunder` |
 | Fireworks (16) | Sphere `firework_sphere` · Willow `firework_willow` · Palm `firework_palm` · Ring `firework_ring` · Saturn `firework_saturn` · Crossette `firework_crossette` · Multi-break `firework_multibreak` · Crackle `firework_crackle` · Strobe `firework_strobe` · Heart `firework_heart` · Star `firework_star` · Smiley `firework_smile` · Text `firework_text` · Ground Fountain `firework_fountain` · Fan Volley `firework_fan` · Waterfall `firework_waterfall` |
+| Robots (4) | Boxy `robot_boxy` · Bean `robot_bean` · Buzz `robot_buzz` · Beep `robot_beep` |
 
 `node tools/render.mjs --list` prints them too.
 
@@ -179,7 +187,7 @@ const d = renderDemo("feibiao_volley");
 ## Command line
 
 ```bash
-node tools/render.mjs --list                                     # all 31 effects
+node tools/render.mjs --list                                     # all 37 effects
 node tools/render.mjs dragon_claw --seed 3 --out out/dragon_claw # sprite sheet PNG + JSON
 node tools/render.mjs firework_heart --frames                    # one PNG per frame
 node tools/render.mjs kunai --flip --cols 10                     # mirrored, 10 frames per row
@@ -203,7 +211,8 @@ Also: `--scale k` scales the whole effect (drawn bigger, not upscaled pixels).
 | `src/core/` | Renderer core: random numbers, canvas, particles, post-processing (outline, soft glow, additive light), parameter tables |
 | `src/modules/` | Effect modules (what to draw and how it moves) |
 | `src/schema/` | Parameter descriptions per module (names, ranges, when they show) |
-| `src/presets/` | The 31 presets |
+| `src/presets/` | The 37 presets |
+| `src/robots/` | The robots: 3D pixel renderer, the four robots ([how they're made](docs/robots.md)) |
 | `src/stage/` | Demo stage: hero atlas, straw target, how each effect is staged |
 | `tools/` | Export, self-check, showcase and README animation builders |
 | `site/` | Showcase source |
@@ -233,9 +242,10 @@ Jeff FX 1.x, the Godot 4 plugin with 129 effects, lives on the
 - Code, effect presets and docs: [MIT](LICENSE), Copyright (c) 2026 Jeff Studio.
 - The demo hero (a wuxia youth) is an original character drawn by code from a 3D skeleton, released under
   **CC0 1.0**: use it freely.
+- The four robots (Boxy, Bean, Buzz, Beep) are original designs drawn by code, MIT like the rest of the library.
 - Some effects follow techniques from these open-source projects (no files copied, code written independently):
   [pixelfx](https://github.com/patch-gg/pixelfx) (particles, fireworks, hit sparks, lightning, muzzle flashes, tracers,
-  grenades), [Sprite Fusion pixel-art VFX](https://www.spritefusion.com/pixel-art-vfx) (explosion, muzzle flash, impact
+  grenades, the robots' color + light two-buffer canvas), [Sprite Fusion pixel-art VFX](https://www.spritefusion.com/pixel-art-vfx) (explosion, muzzle flash, impact
   and energy recipes) and [Hollow Crown](https://github.com/rehan-remade/hollow-crown) (the straw target's hit reactions).
   All MIT; see [NOTICE.md](NOTICE.md).
 

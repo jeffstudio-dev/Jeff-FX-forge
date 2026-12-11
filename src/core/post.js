@@ -59,6 +59,7 @@ export class Post {
   shade(part, s) {
     const buf = part.buf, fade = part.fade;
     if (buf.isEmpty() || fade <= 0) return;
+    if (buf.rgb) return this.shadeRGB(part);
     const w = this.w, lv = buf.v, la = buf.a;
     const pr = part.r, pg = part.g, pb = part.b;
     const dtab = s.dither_tab, bayer = this.bayer;
@@ -111,6 +112,38 @@ export class Post {
           cr[i] = (pr[ci] * alpha + cr[i] * keep) / na;
           cg[i] = (pg[ci] * alpha + cg[i] * keep) / na;
           cb[i] = (pb[ci] * alpha + cb[i] * keep) / na;
+          ca[i] = na;
+          if (oflag === 1 && na >= 0.5) om[i] = 1;
+          if (kflag === 1) kp[i] = 1;
+        }
+      }
+    }
+  }
+
+  // A layer that brings its own colors (buf.rgb: r, g, b 0..1 per pixel, e.g. the robots' pre-lit sprites):
+  // copied as is, no palette, dither or dissolve; translucent pixels blend over what's below.
+  shadeRGB(part) {
+    const buf = part.buf, fade = part.fade, w = this.w, rgb = buf.rgb, la = buf.a;
+    const oflag = part.outline ? 1 : 0, kflag = part.keep ? 1 : 0;
+    const { cr, cg, cb, ca, om, dl, kp } = this;
+    this.bx0 = mini(this.bx0, buf.x0);
+    this.by0 = mini(this.by0, buf.y0);
+    this.bx1 = maxi(this.bx1, buf.x1);
+    this.by1 = maxi(this.by1, buf.y1);
+    for (let y = buf.y0; y <= buf.y1; y++) {
+      const row = y * w;
+      for (let x = buf.x0; x <= buf.x1; x++) {
+        const i = row + x, alpha = la[i] * fade;
+        if (alpha <= 0) continue;
+        const r = rgb[i * 3], g = rgb[i * 3 + 1], b = rgb[i * 3 + 2];
+        if (alpha >= 1) {
+          cr[i] = r; cg[i] = g; cb[i] = b; ca[i] = 1;
+          om[i] = oflag; dl[i] = 1; kp[i] = kflag;
+        } else {
+          const keep = ca[i] * (1 - alpha), na = alpha + keep;
+          cr[i] = (r * alpha + cr[i] * keep) / na;
+          cg[i] = (g * alpha + cg[i] * keep) / na;
+          cb[i] = (b * alpha + cb[i] * keep) / na;
           ca[i] = na;
           if (oflag === 1 && na >= 0.5) om[i] = 1;
           if (kflag === 1) kp[i] = 1;

@@ -2,9 +2,11 @@
 //   cover.webp    — five effects in a bento grid, all looping on one 30 fps timeline
 //   layers.webp   — Soaring Dragon taken apart: three groups of layers, then the whole effect
 //   fx/<id>.webp  — one effect per file for the effect-library table
+//   fx/robots.webp — the four robots side by side
 // Everything is drawn on the dark stage at 2× (one effect pixel = 2, 3 or 4 image pixels), so it stays sharp on GitHub.
 //
 //   node tools/readme_media.mjs            (PYTHON=/path/to/python3 to pick the interpreter)
+//   node tools/readme_media.mjs robots     only some of them: cover, layers, library, robots
 
 import fs from "node:fs";
 import os from "node:os";
@@ -18,6 +20,8 @@ const python = process.env.PYTHON || "python3";
 const STAGE = [0x1b, 0x19, 0x22];
 const LIME = [0xd9, 0xf4, 0x5f];
 const HOLD = 500; // ms a one-shot rests on its last frame before looping (same as the showcase)
+const ONLY = process.argv.slice(2);
+const want = (part) => !ONLY.length || ONLY.includes(part);
 
 // ------------------------------------------------------------------ sources
 // An effect (or a preset object) as frames + milliseconds; effects with a demo staging are played by the hero.
@@ -164,7 +168,7 @@ function sheet(name, W, H, cells, T, decorate) {
 // ------------------------------------------------------------------ cover
 // Logical layout 880 × 472 (two rows of 232, 8 px gaps), drawn at 2×. One 3.4 s loop: the shared loop is the pause after
 // each one-shot, and the start offsets keep the quiet moments of different panels apart.
-{
+if (want("cover")) {
   const S = 2, G = 8 * S, RH = 232 * S;
   const row = (y, widths) => { let x = 0; return widths.map((w) => { const r = [x, y, w * S, RH]; x += w * S + G; return r; }); };
   const [r1a, r1b, r1c] = row(0, [280, 440, 144]);
@@ -183,7 +187,7 @@ function sheet(name, W, H, cells, T, decorate) {
 
 // ------------------------------------------------------------------ layers
 // Soaring Dragon's twelve layers in three groups (summoning circle, aura and rising air · the dragon · the impact), then all of them.
-{
+if (want("layers")) {
   const S = 2, PW = 200 * S, PH = 216 * S, SYM = 24 * S;
   const preset = get("flying_dragon");
   const only = (keep) => { const p = structuredClone(preset); p.layers.forEach((l, i) => (l.enabled = keep.includes(i))); return source(p, { demo: false }); };
@@ -214,7 +218,7 @@ function sheet(name, W, H, cells, T, decorate) {
 // One file per effect, native timing, 430 × 256 logical. Scale: the largest of 2, 3 or 4 image pixels per effect pixel that fits.
 // Each animation starts at its fullest frame, so a still preview never shows an empty stage (like the showcase hero cards).
 const LIBRARY = ["double_dragon", "dragon_claw", "wind_blade_orb", "taiji_formation", "grenade_frost", "grenade_thunder", "firework_willow", "firework_saturn"];
-for (const id of LIBRARY) {
+for (const id of want("library") ? LIBRARY : []) {
   const W = 430 * 2, H = 256 * 2, PAD = 12;
   const src = source(id);
   const crop = bbox(src);
@@ -226,6 +230,18 @@ for (const id of LIBRARY) {
   const rot = (a) => a.slice(peak).concat(a.slice(0, peak));
   const frames = rot(src.frames).map((f) => { const cv = new Canvas(W, H); cv.px.set(bg.px); cv.blit(f, src.w, crop, p, [0, 0, W, H]); return cv.px; });
   pack(`fx/${id}.webp`, frames, W, H, rot(src.ms));
+}
+
+// ------------------------------------------------------------------ robots
+// Boxy, Bean, Buzz and Beep side by side at 4×, 860 × 200 logical. Their loops last 600, 600, 1800 and 1440 ms, so one
+// 7.2 s timeline holds a whole number of each.
+if (want("robots")) {
+  const S = 2, G = 8 * S, CW = 209 * S, CH = 200 * S, T = 7200;
+  const cells = ["robot_boxy", "robot_bean", "robot_buzz", "robot_beep"].map((id, i) => {
+    const src = source(id), len = src.ms.reduce((a, b) => a + b, 0);
+    return { rect: [i * (CW + G), 0, CW, CH], src, crop: bbox(src), p: 4, k: Math.round(T / len) };
+  });
+  sheet("fx/robots.webp", 4 * CW + 3 * G, CH, cells, T);
 }
 
 fs.rmSync(tmp, { recursive: true, force: true });

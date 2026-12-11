@@ -4,6 +4,8 @@
 // Every write keeps the larger value (max blending).
 // An optional additive light layer (l / lt) is allocated on the first glow() call:
 //   l: light intensity (adds up), lt: intensity-weighted tone (0 = darkest palette color, 1 = brightest).
+// A module may instead fill rgb (r, g, b 0..1 per pixel, with a as alpha) to bring its own colors: the
+// compositor then copies them without a palette (see Post.shadeRGB). Nothing else uses it.
 
 const floori = Math.floor, ceili = Math.ceil;
 const mini = (a, b) => (a < b ? a : b);
@@ -18,6 +20,7 @@ export class Buffer {
     this.x0 = w; this.y0 = h; this.x1 = -1; this.y1 = -1;
     this.l = null;
     this.lt = null;
+    this.rgb = null;
     this.lx0 = w; this.ly0 = h; this.lx1 = -1; this.ly1 = -1;
   }
 
