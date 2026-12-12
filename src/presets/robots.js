@@ -1,10 +1,12 @@
 // 机器人 · Robots
 // Four original full-color 3D pixel robots on the robot module (src/modules/robot.js, drawing in src/robots/).
 // Preset format: plain data, see src/core/renderer.js. Palettes don't apply: the robots bring their own colors.
+// card_scale only affects the showcase: the cards show these small canvases at half the size that would fill the box.
 
 const robot = (id, canvas, origin, frames, fps, params, text) => ({
   id,
   category: "robots",
+  card_scale: 0.5,
   ...text,
   globals: {
     canvas_w: canvas[0],

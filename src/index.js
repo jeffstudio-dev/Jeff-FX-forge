@@ -41,15 +41,16 @@ export const MODULES = Object.fromEntries(
   [particles, burst, light, ring, glyph, anqi, lightningThrust, windOrb, taiji, dragon, dragonClaw, gatling, grenade, bipolarVoid, angelGuard, robot].map((m) => [m.id, m]),
 );
 
+// Newest category first: the showcase lists categories and effects in this order.
 export const CATEGORIES = [
+  { id: "robots", name: "机器人", name_en: "Robots" },
   { id: "magic", name: "魔法", name_en: "Magic" },
   { id: "wuxia", name: "武侠与忍术", name_en: "Wuxia & Ninja" },
   { id: "heavy", name: "重火力", name_en: "Heavy Firepower" },
   { id: "fireworks", name: "烟花", name_en: "Fireworks" },
-  { id: "robots", name: "机器人", name_en: "Robots" },
 ];
 
-export const EFFECTS = [...magic, ...wuxia, ...heavy, ...fireworks, ...robots];
+export const EFFECTS = [...robots, ...magic, ...wuxia, ...heavy, ...fireworks];
 const BY_ID = new Map(EFFECTS.map((e) => [e.id, e]));
 
 // All effects, or the ones in one category.

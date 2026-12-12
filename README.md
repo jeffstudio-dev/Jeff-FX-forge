@@ -94,6 +94,9 @@ node tools/render.mjs grenade_frost --seed 7
 
 <table>
 <tr>
+<td align="center" colspan="2"><b>Robots</b> · Boxy, Bean, Buzz, Beep<br><img src="./docs/readme/fx/robots.webp" width="100%" alt="Four little robots: an ivory wind-up box and a copper-domed wind-up robot walking, a coral rotor egg and a screen-faced jet ball hovering"><br><sub><code>robot_boxy</code> · <code>robot_bean</code> · <code>robot_buzz</code> · <code>robot_beep</code>: four original full-color 3D pixel robots that really turn; <a href="docs/robots.md">how they're made</a></sub></td>
+</tr>
+<tr>
 <td align="center" width="50%"><b>Wuxia & Ninja</b> · Twin Dragons<br><img src="./docs/readme/fx/double_dragon.webp" width="100%" alt="Twin Dragons: a gold and a silver dragon rise in a double helix and strike down"><br><sub><code>double_dragon</code>: a gold and a silver dragon spiral up together and crash down side by side</sub></td>
 <td align="center" width="50%"><b>Wuxia & Ninja</b> · Dragon Claw<br><img src="./docs/readme/fx/dragon_claw.webp" width="100%" alt="Dragon Claw: a golden claw forms and grips the target"><br><sub><code>dragon_claw</code>: a golden claw shoots out, grips the target and bursts into light</sub></td>
 </tr>
@@ -109,9 +112,6 @@ node tools/render.mjs grenade_frost --seed 7
 <td align="center" width="50%"><b>Fireworks</b> · Willow<br><img src="./docs/readme/fx/firework_willow.webp" width="100%" alt="Willow firework: long golden trails drooping slowly"><br><sub><code>firework_willow</code>: long golden trails drooping like willow branches</sub></td>
 <td align="center" width="50%"><b>Fireworks</b> · Saturn<br><img src="./docs/readme/fx/firework_saturn.webp" width="100%" alt="Saturn firework: a purple ball inside a flat golden ring"><br><sub><code>firework_saturn</code>: a purple ball inside a flattened golden ring</sub></td>
 </tr>
-<tr>
-<td align="center" colspan="2"><b>Robots</b> · Boxy, Bean, Buzz, Beep<br><img src="./docs/readme/fx/robots.webp" width="100%" alt="Four little robots: an ivory wind-up box and a copper-domed wind-up robot walking, a coral rotor egg and a screen-faced jet ball hovering"><br><sub><code>robot_boxy</code> · <code>robot_bean</code> · <code>robot_buzz</code> · <code>robot_beep</code>: four original full-color 3D pixel robots that really turn; <a href="docs/robots.md">how they're made</a></sub></td>
-</tr>
 </table>
 
 <details>
@@ -119,11 +119,11 @@ node tools/render.mjs grenade_frost --seed 7
 
 | Category | Effects |
 |---|---|
+| Robots (4) | Boxy `robot_boxy` · Bean `robot_bean` · Buzz `robot_buzz` · Beep `robot_beep` |
 | Magic (2) | Bipolar Void `bipolar_void` · Angel Guard `angel_guard` |
 | Wuxia & Ninja (11) | Soaring Dragon `flying_dragon` · Twin Dragons `double_dragon` · Dragon Claw `dragon_claw` · Kunai `kunai` · Triple Shuriken `shuriken` · Lightning Shuriken `shuriken_lightning` · Dart `feibiao` · Dart Volley `feibiao_volley` · Lightning Lunge `lightning_lunge` · Wind Blade Orb `wind_blade_orb` · Taiji Formation `taiji_formation` |
 | Heavy Firepower (4) | Bullet Storm Gatling `gatling_storm` · Blaze Grenade `grenade_blaze` · Frost Grenade `grenade_frost` · Thunder Grenade `grenade_thunder` |
 | Fireworks (16) | Sphere `firework_sphere` · Willow `firework_willow` · Palm `firework_palm` · Ring `firework_ring` · Saturn `firework_saturn` · Crossette `firework_crossette` · Multi-break `firework_multibreak` · Crackle `firework_crackle` · Strobe `firework_strobe` · Heart `firework_heart` · Star `firework_star` · Smiley `firework_smile` · Text `firework_text` · Ground Fountain `firework_fountain` · Fan Volley `firework_fan` · Waterfall `firework_waterfall` |
-| Robots (4) | Boxy `robot_boxy` · Bean `robot_bean` · Buzz `robot_buzz` · Beep `robot_beep` |
 
 `node tools/render.mjs --list` prints them too.
 

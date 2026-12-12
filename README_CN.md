@@ -81,6 +81,9 @@ node tools/render.mjs grenade_frost --seed 7
 
 <table>
 <tr>
+<td align="center" colspan="2"><b>机器人</b> · 方方、豆豆、嗡嗡、嘀嘀<br><img src="./docs/readme/fx/robots.webp" width="100%" alt="四款小机器人：象牙白方盒发条机器人和铜皮圆顶发条机器人在走路，珊瑚红旋翼小飞蛋和屏幕脸喷气小球在悬停"><br><sub><code>robot_boxy</code> · <code>robot_bean</code> · <code>robot_buzz</code> · <code>robot_beep</code>：四款原创全彩立体像素小机器人，能真的转身；<a href="docs/robots_CN.md">制作流程和经验</a></sub></td>
+</tr>
+<tr>
 <td align="center" width="50%"><b>武侠与忍术</b> · 双龙取水<br><img src="./docs/readme/fx/double_dragon.webp" width="100%" alt="双龙取水：金龙和银龙缠成双螺旋升天，再砸回脚下"><br><sub><code>double_dragon</code>：金龙银龙缠成双螺旋升天，再并肩砸回脚下</sub></td>
 <td align="center" width="50%"><b>武侠与忍术</b> · 龙爪手<br><img src="./docs/readme/fx/dragon_claw.webp" width="100%" alt="龙爪手：胸前凝出金色龙爪，探出扣住目标"><br><sub><code>dragon_claw</code>：凝出一只金色龙爪，一把扣住目标再散成金芒</sub></td>
 </tr>
@@ -96,9 +99,6 @@ node tools/render.mjs grenade_frost --seed 7
 <td align="center" width="50%"><b>烟花</b> · 垂柳绽放<br><img src="./docs/readme/fx/firework_willow.webp" width="100%" alt="垂柳绽放：金色长尾缓缓垂落"><br><sub><code>firework_willow</code>：金色长尾缓缓垂落，像柳条挂满夜空</sub></td>
 <td align="center" width="50%"><b>烟花</b> · 土星绽放<br><img src="./docs/readme/fx/firework_saturn.webp" width="100%" alt="土星绽放：紫色小球外面一圈金色光环"><br><sub><code>firework_saturn</code>：紫色小球外面飞出一圈压扁的金色光环</sub></td>
 </tr>
-<tr>
-<td align="center" colspan="2"><b>机器人</b> · 方方、豆豆、嗡嗡、嘀嘀<br><img src="./docs/readme/fx/robots.webp" width="100%" alt="四款小机器人：象牙白方盒发条机器人和铜皮圆顶发条机器人在走路，珊瑚红旋翼小飞蛋和屏幕脸喷气小球在悬停"><br><sub><code>robot_boxy</code> · <code>robot_bean</code> · <code>robot_buzz</code> · <code>robot_beep</code>：四款原创全彩立体像素小机器人，能真的转身；<a href="docs/robots_CN.md">制作流程和经验</a></sub></td>
-</tr>
 </table>
 
 <details>
@@ -106,11 +106,11 @@ node tools/render.mjs grenade_frost --seed 7
 
 | 大类 | 特效 |
 |---|---|
+| 机器人（4） | 方方 `robot_boxy` · 豆豆 `robot_bean` · 嗡嗡 `robot_buzz` · 嘀嘀 `robot_beep` |
 | 魔法（2） | 双极黑洞 `bipolar_void` · 天使守护 `angel_guard` |
 | 武侠与忍术（11） | 飞龙在天 `flying_dragon` · 双龙取水 `double_dragon` · 龙爪手 `dragon_claw` · 苦无 `kunai` · 手里剑·三连掷 `shuriken` · 雷光手里剑 `shuriken_lightning` · 飞镖 `feibiao` · 飞镖·三连发 `feibiao_volley` · 雷光突刺 `lightning_lunge` · 风刃旋丸 `wind_blade_orb` · 太极阵法 `taiji_formation` |
 | 重火力（4） | 弹雨加特林 `gatling_storm` · 烈焰手雷 `grenade_blaze` · 霜冻手雷 `grenade_frost` · 雷暴手雷 `grenade_thunder` |
 | 烟花（16） | 球形 `firework_sphere` · 垂柳 `firework_willow` · 棕榈 `firework_palm` · 圆环 `firework_ring` · 土星 `firework_saturn` · 十字分裂 `firework_crossette` · 千轮 `firework_multibreak` · 碎裂 `firework_crackle` · 频闪 `firework_strobe` · 心形 `firework_heart` · 星形 `firework_star` · 笑脸 `firework_smile` · 文字 `firework_text` · 地面喷泉 `firework_fountain` · 扇形齐射 `firework_fan` · 瀑布垂落 `firework_waterfall` |
-| 机器人（4） | 方方 `robot_boxy` · 豆豆 `robot_bean` · 嗡嗡 `robot_buzz` · 嘀嘀 `robot_beep` |
 
 `node tools/render.mjs --list` 也会列出全部。
 

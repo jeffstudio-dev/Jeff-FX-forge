@@ -156,16 +156,31 @@ function buildCats() {
 function buildStats() {
   $("#stats").replaceChildren(el("div", {}, el("b", { textContent: EFFECTS.length }), tr("statFx")));
 }
+// A card fills its box with the animation; a preset's card_scale (0.5 for the small robots) shows it smaller,
+// at a whole number of screen pixels per effect pixel so it stays crisp; re-fitted whenever the box changes size.
+const cardFit = new ResizeObserver((entries) => {
+  for (const { target: box } of entries) {
+    const f = box._fit, W = box.clientWidth, H = box.clientHeight;
+    if (!f || !W || !H) continue;
+    // rounded up (so robots of slightly different heights land on the same zoom), but never past what fits
+    const dpr = devicePixelRatio || 1, fit = Math.min(W / f.w, H / f.h) * dpr;
+    const z = Math.max(1, Math.min(Math.floor(fit), Math.ceil(fit * f.scale - 0.05))) / dpr;
+    f.img.style.width = f.w * z + "px";
+    f.img.style.height = f.h * z + "px";
+  }
+});
 function buildGrid() {
   const grid = $("#grid");
+  cardFit.disconnect();
   grid.replaceChildren();
   for (const e of EFFECTS) {
     const m = MEDIA[e.id];
-    const media = el("div", { className: "media", title: tr("tune") },
-      el("img", { className: "px", src: m.file, loading: "lazy", width: m.w, height: m.h, alt: nm(e) }),
+    const img = el("img", { className: "px", src: m.file, loading: "lazy", width: m.w, height: m.h, alt: nm(e) });
+    const media = el("div", { className: "media", title: tr("tune") }, img,
       el("span", { className: "tag", textContent: nm(CAT[e.category]) }),
       el("span", { className: "dur", textContent: m.loop ? "∞ " + m.seconds.toFixed(1) + "s" : m.seconds.toFixed(2) + "s" }));
     media.addEventListener("click", () => openFx(e.id));
+    if (e.card_scale) { media._fit = { img, w: m.w, h: m.h, scale: e.card_scale }; cardFit.observe(media); }
     const tune = el("button", { type: "button", className: "pill main", textContent: tr("tune") });
     tune.addEventListener("click", () => openFx(e.id, "tune"));
     const copy = el("button", { type: "button", className: "pill", textContent: tr("copy") });
