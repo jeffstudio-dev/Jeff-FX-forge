@@ -1,0 +1,31 @@
+// Parameter table of the Glyph module（法阵）. Format: see core/params.js.
+
+export default {
+  id: "glyph",
+  name: "法阵",
+  name_en: "Glyph",
+  description: "魔法阵、召唤阵、护盾符文",
+  directional: false,
+  keepTiny: false,
+  ditherApplies: true,
+  layerDefaults: {},
+  layerRules: {},
+  params: [
+    {"id": "radius", "kind": "num", "label": "外环半径", "label_en": "Radius", "default": 30.0, "group": "shape", "unit": "px", "scale": true, "min": 4.0, "max": 240.0, "step": 0.5},
+    {"id": "rings", "kind": "int", "label": "环数", "label_en": "Rings", "default": 2, "group": "shape", "min": 0, "max": 4, "step": 1},
+    {"id": "ring_gap", "kind": "num", "label": "环间距", "label_en": "Ring Gap", "default": 5.0, "group": "shape", "unit": "px", "scale": true, "min": 1.0, "max": 60.0, "step": 0.5, "hide_if": ["rings", 0]},
+    {"id": "star_points", "kind": "int", "label": "星形顶点", "label_en": "Star Points", "default": 6, "group": "shape", "tip": "0 = 不画星形", "min": 0, "max": 12, "step": 1},
+    {"id": "star_step", "kind": "int", "label": "星形跳点", "label_en": "Star Step", "default": 2, "group": "shape", "tip": "连到隔几个的顶点：6 顶点跳 2 = 六芒星，跳 1 = 六边形", "min": 1, "max": 5, "step": 1, "hide_if": ["star_points", 0]},
+    {"id": "star_scale", "kind": "num", "label": "星形大小", "label_en": "Star Size", "default": 0.92, "group": "shape", "tip": "相对最内圈的大小", "min": 0.2, "max": 1.0, "step": 0.01, "hide_if": ["star_points", 0]},
+    {"id": "ticks", "kind": "int", "label": "刻度数", "label_en": "Ticks", "default": 16, "group": "shape", "min": 0, "max": 64, "step": 1},
+    {"id": "tick_len", "kind": "num", "label": "刻度长度", "label_en": "Tick Length", "default": 3.0, "group": "shape", "unit": "px", "scale": true, "min": 1.0, "max": 30.0, "step": 0.5, "hide_if": ["ticks", 0]},
+    {"id": "line", "kind": "num", "label": "线宽", "label_en": "Line Width", "default": 1.0, "group": "shape", "unit": "px", "scale": true, "min": 0.5, "max": 6.0, "step": 0.5},
+    {"id": "squash", "kind": "num", "label": "地面透视", "label_en": "Squash", "default": 1.0, "group": "shape", "tip": "压扁成贴在地上的椭圆（俯视、等距视角常用 0.35~0.5）", "min": 0.15, "max": 1.0, "step": 0.01},
+    {"id": "spin", "kind": "num", "label": "旋转圈数", "label_en": "Spin", "default": 0.5, "group": "motion", "tip": "一段动画里转几圈；循环特效要用整数圈", "min": -4.0, "max": 4.0, "step": 0.05},
+    {"id": "counter", "kind": "bool", "label": "内圈反转", "label_en": "Counter Spin", "default": true, "group": "motion", "tip": "星形和外环反方向转"},
+    {"id": "draw_time", "kind": "num", "label": "逐笔画出", "label_en": "Draw Time", "default": 0.0, "group": "motion", "tip": "0 = 一开始就完整；大于 0 时用这么长的时间把法阵一笔一笔画出来", "min": 0.0, "max": 0.9, "step": 0.01},
+    {"id": "fade_out", "kind": "num", "label": "结尾淡出", "label_en": "Fade Out", "default": 0.0, "group": "motion", "tip": "最后多长时间里溶解消失（循环特效保持 0）", "min": 0.0, "max": 0.6, "step": 0.01},
+    {"id": "pulse", "kind": "num", "label": "呼吸亮度", "label_en": "Pulse", "default": 0.2, "group": "detail", "min": 0.0, "max": 1.0, "step": 0.01},
+    {"id": "runes", "kind": "num", "label": "顶点符文", "label_en": "Runes", "default": 0.5, "group": "detail", "tip": "星形顶点上的菱形符文大小", "min": 0.0, "max": 1.0, "step": 0.01, "hide_if": ["star_points", 0]},
+  ],
+};

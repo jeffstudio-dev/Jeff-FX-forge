@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jeff FX · Open-source pixel battle effects</title>
+<meta name="description" content="Jeff FX: open-source pixel-art battle effects in plain JavaScript. 37 effects (wuxia &amp; ninja moves, heavy firepower, fireworks, magic, robots). Tune them live in the browser and export sprite sheets for your game.">
+<meta property="og:title" content="Jeff FX · Open-source pixel battle effects">
+<meta property="og:description" content="37 pixel-art effects in plain JavaScript, MIT licensed. Tune them in the browser and export sprite sheets.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1d1b' d='M7 0h2v5h-2zM7 11h2v5h-2zM0 7h5v2h-5zM11 7h5v2h-5z'/%3E%3Cpath fill='%23d9f45f' d='M5 5h6v6h-6z'/%3E%3Cpath fill='%231d1d1b' d='M7 7h2v2h-2z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=b4d6b2eef7">
+<script>
+  // theme and language before first paint
+  (() => {
+    const t = localStorage.getItem("jfx-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.dataset.theme = t;
+    const l = localStorage.getItem("jfx-lang") === "zh" ? "zh" : "en"; // English by default; Chinese is opt-in via the language button
+    document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+    document.documentElement.dataset.lang = l;
+  })();
+</script>
+</head>
+<body>
+<header class="top"><div class="bar">
+  <a class="logo" href="#top"><svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><path class="ink" d="M7 0h2v5H7zM7 11h2v5H7zM0 7h5v2H0zM11 7h5v2h-5z"/><path fill="#d9f45f" d="M5 5h6v6H5z"/><path class="ink" d="M7 7h2v2H7z"/></svg>JEFF FX</a>
+  <div class="tools">
+    <a class="pill" href="https://github.com/jeffstudio-dev/Jeff-FX-forge" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg><span class="gh-label">GitHub</span> <b class="stars">★</b></a>
+    <div class="follow top-pop" id="sponsorTop">
+      <button class="pill sponsor-pill" type="button" aria-expanded="false" aria-controls="sponsorTopPop"><span class="cup" aria-hidden="true">☕</span><span class="sp-label" data-i18n="supportShort">Support</span></button>
+      <div class="follow-pop down" id="sponsorTopPop" role="group">
+        <p class="fp-h" data-i18n="supportAuthor">Support the author</p>
+        <a class="fp-row" href="https://buymeacoffee.com/jeff.studio" target="_blank" rel="noopener"><span class="fp-name">Buy Me a Coffee</span><span class="fp-act">↗</span></a>
+        <div class="fp-row fp-qr" data-alipay><span class="fp-name" data-i18n="alipayScan">Alipay · scan</span><img data-src="" alt="Alipay QR" width="749" height="876"></div>
+        <p class="fp-note" data-i18n="supportNote">Entirely optional. A star or an issue report helps just as much.</p>
+      </div>
+    </div>
+    <button class="pill" id="themeBtn" type="button"><span data-i18n="theme"></span></button>
+    <button class="pill" id="langBtn" type="button">中文</button>
+  </div>
+</div></header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <h1><span data-i18n="h1a">Hand-tuned, frame by frame:</span><br><mark data-i18n="h1b">pixel battle effects</mark></h1>
+      <p class="sub" data-i18n="sub">Martial-arts moves, gunfire and grenades, fireworks, little robots — tuned frame by frame. Free and open source: tweak them right here, export sprite sheets and drop them into your game.</p>
+      <div class="flow">
+        <div><b data-i18n="flowSelf">Draw it yourself</b><span><span data-i18n="flowRef">find references</span><i>→</i><s data-i18n="flowDraw">draw dozens of frames, color, time it</s><i>→</i><span data-i18n="flowGame">into the game</span></span></div>
+        <div class="us"><b>Jeff FX</b><span><span data-i18n="flowPick">pick one</span><i>→</i><span data-i18n="flowTune">tune it</span><i>→</i><span data-i18n="flowGame">into the game</span></span></div>
+      </div>
+      <div class="stat"><span data-i18n="stat1">Integer scaling up to</span><strong><mark>4×</mark></strong><span data-i18n="stat2">and still crisp</span></div>
+      <div class="cta">
+        <a class="btn dark" href="#library"><span data-i18n="ctaLib">Browse the effects</span> ↗<span class="badge" data-i18n="ctaBadge">MIT</span></a>
+        <a class="btn ghost" href="https://github.com/jeffstudio-dev/Jeff-FX-forge" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+    <div class="stack" id="stack" aria-label="preview"></div>
+  </section>
+  <div class="wrap"><hr class="sep"></div>
+
+  <section class="wrap library" id="library">
+    <aside class="side">
+      <div class="side-title" data-i18n="cats">Categories</div>
+      <nav class="cats" id="cats"></nav>
+      <div class="side-social">
+        <div class="follow" id="follow">
+          <button class="badge follow-btn" type="button" id="followBtn" aria-expanded="false" aria-controls="followPop">
+            <span class="bm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11.5a3.75 3.75 0 1 0 0-7.5 3.75 3.75 0 0 0 0 7.5Zm0 1.8c-3.9 0-7 2-7 4.6V21h14v-3.1c0-2.6-3.1-4.6-7-4.6Zm7.2-2.3a3.2 3.2 0 1 0 0-6.4c-.5 0-1 .1-1.4.3a5.6 5.6 0 0 1 0 5.8c.4.2.9.3 1.4.3Zm1.3 2.4c1.6.9 2.5 2.2 2.5 3.6V21h2.5v-2.8c0-2-2-3.7-5-4.4Z"/></svg></span>
+            <span class="bn" data-i18n="community">Community</span>
+            <span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span>
+          </button>
+          <div class="follow-pop" id="followPop" role="group">
+            <p class="fp-h" data-i18n="joinUs">Join the community</p>
+            <button class="fp-row" type="button" id="qqCopy"><span class="fp-name" data-i18n="qqGroup">QQ group 2</span><code>679543950</code><span class="fp-act" data-i18n="copyNum">Copy</span></button>
+            <div class="fp-row fp-qr" id="wechatRow"><span class="fp-name" data-i18n="wechatGroup">WeChat group · scan</span><img id="wechatQr" data-src="" alt="WeChat QR" width="360" height="547"></div>
+            <p class="fp-note" data-i18n="qrNote">The WeChat code changes weekly. If it has expired, join the QQ group first.</p>
+          </div>
+        </div>
+        <a class="badge" href="https://github.com/jeffstudio-dev/Jeff-FX-forge" target="_blank" rel="noopener"><span class="bm"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.5 15.6c.4.1.5-.2.5-.4v-1.4c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.4.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.6 7.6 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0z"/></svg></span><span class="bn" data-i18n="star">Star on GitHub</span></a>
+        <div class="follow" id="sponsor">
+          <button class="badge follow-btn sponsor-btn" type="button" aria-expanded="false" aria-controls="sponsorPop">
+            <span class="bm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V8Zm13 2h1.5a2.5 2.5 0 0 1 0 5H16.5M3 21.5h15M8 2.5c.9 1 .9 2 0 3M11.5 2.5c.9 1 .9 2 0 3"/></svg></span>
+            <span class="bn" data-i18n="supportAuthor">Support the author</span>
+            <span class="chev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></span>
+          </button>
+          <div class="follow-pop" id="sponsorPop" role="group">
+            <p class="fp-h" data-i18n="supportAuthor">Support the author</p>
+            <a class="fp-row" href="https://buymeacoffee.com/jeff.studio" target="_blank" rel="noopener"><span class="fp-name">Buy Me a Coffee</span><span class="fp-act">↗</span></a>
+            <div class="fp-row fp-qr" data-alipay><span class="fp-name" data-i18n="alipayScan">Alipay · scan</span><img data-src="" alt="Alipay QR" width="749" height="876"></div>
+            <p class="fp-note" data-i18n="supportNote">Entirely optional. A star or an issue report helps just as much.</p>
+          </div>
+        </div>
+        <a class="badge" href="https://github.com/jeffstudio-dev/Jeff-FX-forge/issues" target="_blank" rel="noopener"><span class="bm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3h15A1.5 1.5 0 0 1 21 4.5v11a1.5 1.5 0 0 1-1.5 1.5H9.6L5 21v-4h-.5A1.5 1.5 0 0 1 3 15.5v-11A1.5 1.5 0 0 1 4.5 3Z"/></svg></span><span class="bn" data-i18n="issues">Report an issue</span><span class="ext"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span></a>
+      </div>
+    </aside>
+    <div class="main">
+      <div class="lib-head">
+        <div>
+          <h2 data-i18n="libTitle">Effect Library</h2>
+          <p class="lib-sub" data-i18n="libSub">Open any effect to tune it live, recolor it and export a sprite sheet.</p>
+        </div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <label class="search" id="search"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="7" cy="7" r="4.6"/><path d="m10.6 10.6 3.4 3.4"/></svg><input type="search" id="q" data-i18n-ph="searchPh" placeholder="Search name or id…"><kbd>⌘K</kbd></label>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden data-i18n="empty">Nothing found. Try another word.</p>
+
+    </div>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <span>© 2026 Jeff Studio · MIT</span>
+  <a href="https://github.com/jeffstudio-dev/Jeff-FX-forge" target="_blank" rel="noopener">GitHub</a>
+  <a href="https://github.com/jeffstudio-dev/Jeff-FX-forge/issues" target="_blank" rel="noopener" data-i18n="issues">Report an issue</a>
+  <span data-i18n="qqFoot">QQ group 2 679543950</span>
+  <a href="https://github.com/jeffstudio-dev/Jeff-FX-forge/tree/godot" target="_blank" rel="noopener" data-i18n="godot">Godot version (1.1)</a>
+</footer>
+
+<dialog id="fx">
+  <div class="dlg">
+    <div class="dlg-top">
+      <div><h3 id="fxName"></h3><small id="fxTag"></small></div>
+      <button class="x" type="button" id="fxClose" aria-label="close">✕</button>
+    </div>
+    <div class="dlg-body">
+      <div class="viewer">
+        <div class="stage" id="stage" data-bg="none"><canvas id="cv"></canvas><span class="busy" id="busy" hidden></span></div>
+        <div class="ctl">
+          <div class="seg"><button type="button" id="play">❚❚</button><button type="button" id="again" data-i18n="again">Replay</button></div>
+          <div class="seg" id="speeds"><button data-s="0.25">0.25×</button><button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button></div>
+          <div class="seg" id="zooms"><button data-z="1">1×</button><button data-z="2">2×</button><button data-z="3">3×</button><button data-z="4">4×</button></div>
+          <div class="seg" id="actorsSeg" hidden><button type="button" id="actorsBtn" class="on" data-i18n="actors">Hero &amp; target</button></div>
+          <div class="seg" id="bgs"><button data-bg="none" class="on" data-i18n="bgNone">None</button><button data-bg="dark" data-i18n="bgDark">Dark</button><button data-bg="ground" data-i18n="bgGround">Ground</button><button data-bg="sky" data-i18n="bgSky">Sky</button><button data-bg="light" data-i18n="bgLight">Light</button><button data-bg="black" data-i18n="bgBlack">Black</button></div>
+        </div>
+        <div class="frameinfo" id="frameinfo"></div>
+      </div>
+      <div class="side-panel">
+        <div class="tabs" id="tabs"><button data-tab="info" class="on" data-i18n="tabInfo">About</button><button data-tab="tune" data-i18n="tabTune">Tune</button><button data-tab="export" data-i18n="tabExport">Export</button></div>
+        <div class="tab" data-tab="info">
+          <p id="fxDesc"></p>
+          <ul id="fxHi"></ul>
+          <dl id="fxSpec"></dl>
+        </div>
+        <div class="tab" data-tab="tune" hidden>
+          <div class="quick">
+            <button type="button" class="pill" id="seedBtn" data-i18n="newSeed">New seed</button>
+            <button type="button" class="pill" id="flipBtn" data-i18n="mirror">Mirror</button>
+            <button type="button" class="pill" id="resetBtn" data-i18n="reset">Reset</button>
+          </div>
+          <div id="params"></div>
+        </div>
+        <div class="tab" data-tab="export" hidden>
+          <p data-i18n="exportP">Exports with the current settings: a transparent PNG sheet and a JSON with frame rects, durations, fps and the pivot (Aseprite format).</p>
+          <p class="note" id="exportDemoNote" hidden data-i18n="exportDemo">The sprite sheet has the effect only, without the demo hero and target.</p>
+          <div class="quick">
+            <button type="button" class="btn dark small" id="dlSheet" data-i18n="dlSheet">Download PNG + JSON</button>
+            <button type="button" class="pill" id="copyCode" data-i18n="copyCode">Copy code</button>
+            <button type="button" class="pill" id="copyLink" data-i18n="copyLink">Copy share link</button>
+          </div>
+          <pre><code id="code"></code></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<div class="toast" id="toast" hidden></div>
+<script type="module" src="app.js?v=b4d6b2eef7"></script>
+</body>
+</html>
