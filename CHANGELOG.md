@@ -26,6 +26,11 @@
   人物预设带 `step`：每帧往前走几个像素（行走、奔跑；其他动作是 0）。
 - On phones the showcase dialog no longer draws the About / Tune / Export panel over the playback buttons.
   手机上打开弹窗，说明 / 调参 / 导出面板不再压住播放按钮。
+- `skills/pixel-character/`: how the two characters were made, as a skill: getting true pixel art and pose sheets from Gemini,
+  cutting them into parts that rebuild the picture exactly, writing and checking the actions, a preview page, and both characters
+  in numbers (`references/spec.md`). Its scripts need nothing but Node.
+  `skills/pixel-character/`：两个角色的制作规范，做成了 skill：用 Gemini 出真像素图和动作图、拆成部件一个像素不差地还原、写动作、逐帧检查、出预览页，
+  以及两个角色的全部规格（`references/spec_CN.md`）。脚本只需要 Node。
 - A module parameter marked `hidden: true` stays out of editors (used for a figure's size and action, which go with the
   preset's canvas and frame count).
   参数可以标 `hidden: true`，调参面板不显示（人物的尺寸和动作跟着预设的画布、帧数走）。

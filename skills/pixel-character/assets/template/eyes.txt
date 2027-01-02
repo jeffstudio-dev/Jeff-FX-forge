@@ -1,0 +1,4 @@
+# __NAME__: blinking, in figure coordinates (node look.mjs ruler out.png folder:size). Delete this file if no eyes show.
+# box -1 -44 6 -40            both eyes with a little skin around them; used to find the eyes in the other poses
+# half 0,-43 skin 2           what this pixel becomes with the eyes half closed: material, tone
+# closed 0,-42 hair 1         and with the eyes closed

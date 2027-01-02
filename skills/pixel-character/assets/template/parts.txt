@@ -1,0 +1,33 @@
+# __NAME__: which pixel belongs to which part. Rows and columns are those of pixels.png (node look.mjs ruler out.png pixels.png).
+# Keep these letters where they fit, the engine and the checks know them. Delete parts this character doesn't have, add your own
+# (a plume, a tail, a quiver) under any free letter.
+
+# column between the feet, row just below the soles
+origin 0 0
+
+# ramp <material> <colors, dark to light>: 3 to 5 tones each. Copy rough ones from `trace.mjs text`, then run `trace.mjs ramps`.
+ramp skin 7b3530 de8b6f ffd4ab
+ramp hair 926040 c1905e f2d193
+
+# part <letter> <name> <order, larger is in front> <materials it may use>
+part I lining 0 robe
+part Q far-leg 1 skin boot
+part P near-leg 2 skin boot
+part K skirt 3 robe
+part T back-panel 4 robe
+part U front-panel 4 robe
+part B back-hair 5 hair
+part C body 6 robe
+part R far-arm 7 linen
+part f face 8 skin eye
+part F fringe 9 hair
+part H hat 10 hat
+part L near-arm 11 linen skin
+part S shaft 12 wood
+part N weapon-head 12 wood
+part h weapon-hand 13 skin
+
+# Boxes first, rows for what they get wrong:
+# box H 17,4 43,23 hat        top left, bottom right; only pixels colored like `hat`; later boxes win
+# 14: H24-34 F35-36           row 14; always wins over boxes
+# fix 26,49 robe 2 K          a pixel that differs from the picture on purpose: material, tone (1 the darkest, 0 = remove), part

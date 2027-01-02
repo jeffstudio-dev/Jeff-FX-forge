@@ -46,7 +46,7 @@
 
 > [!IMPORTANT]
 > ### 🧙 2027-01-01 · 2.3 第一位人物：法师莉莉
-> 两个尺寸各画一套像素：「莉莉（像素）」57 像素高，和演示人物差不多，库里的特效直接能配；「莉莉（hd-2d）」112 像素高，适合特写。每个尺寸 9 套动作：待机、行走、奔跑、跳跃、杖击、施法、受击、倒地、胜利，共用一张画布和一个脚底原点，切换动作不跳位。展示页里每个尺寸是一张卡，轮播全部动作，点开逐个看，也能一次导出整套；默认站在 2.5D 训练场里，地面跟着步子走。袍子、帽子、头发、宝石能各自换色，身体起伏、头发衣摆飘动、法杖角度、眨眼也能调。
+> 两个尺寸各画一套像素：「莉莉（像素）」57 像素高，和演示人物差不多，库里的特效直接能配；「莉莉（hd-2d）」112 像素高，适合特写。每个尺寸 9 套动作：待机、行走、奔跑、跳跃、杖击、施法、受击、倒地、胜利，共用一张画布和一个脚底原点，切换动作不跳位。展示页里每个尺寸是一张卡，轮播全部动作，点开逐个看，也能一次导出整套；默认站在 2.5D 训练场里，地面跟着步子走。袍子、帽子、头发、宝石能各自换色，身体起伏、头发衣摆飘动、法杖角度、眨眼也能调。从出图到动作的[制作规范](skills/pixel-character/SKILL_CN.md)做成了 skill，可以照着做自己的角色。
 
 - **2026-12-11 · 2.2 机器人。** 四款原创小机器人：方方、豆豆迈着小短腿走路，嗡嗡顶着旋翼悬停，嘀嘀靠喷口悬停。先搭立体模型再渲成全彩硬像素，能真的转身。[制作流程和经验](docs/robots_CN.md)。
 
@@ -83,7 +83,7 @@ node tools/render.mjs grenade_frost --seed 7
 
 <table>
 <tr>
-<td align="center" colspan="2"><b>人物</b> · 法师莉莉<br><img src="./docs/readme/fx/figures.webp" width="100%" alt="像素法师莉莉：上排是莉莉（hd-2d），在待机、行走、奔跑、施法；下排是莉莉（像素），在跳跃、杖击、胜利、倒地"><br><sub>莉莉（像素）<code>lili_*</code> 57 像素高 · 莉莉（hd-2d）<code>lili_big_*</code> 112 像素高：各 9 套动作，能换色、调动作细节；朝左用水平翻转</sub></td>
+<td align="center" colspan="2"><b>人物</b> · 法师莉莉<br><img src="./docs/readme/fx/figures.webp" width="100%" alt="像素法师莉莉：上排是莉莉（hd-2d），在待机、行走、奔跑、施法；下排是莉莉（像素），在跳跃、杖击、胜利、倒地"><br><sub>莉莉（像素）<code>lili_*</code> 57 像素高 · 莉莉（hd-2d）<code>lili_big_*</code> 112 像素高：各 9 套动作，能换色、调动作细节；朝左用水平翻转<br><b><a href="skills/pixel-character/SKILL_CN.md">制作规范</a></b>（做成了 skill，可以照着做自己的角色）：<a href="skills/pixel-character/references/spec_CN.md">两个角色的规格</a> · <a href="skills/pixel-character/references/gemini_CN.md">出图</a> · <a href="skills/pixel-character/references/parts_CN.md">拆部件</a> · <a href="skills/pixel-character/references/actions_CN.md">做动作</a></sub></td>
 </tr>
 <tr>
 <td align="center" colspan="2"><b>机器人</b> · 方方、豆豆、嗡嗡、嘀嘀<br><img src="./docs/readme/fx/robots.webp" width="100%" alt="四款小机器人：象牙白方盒发条机器人和铜皮圆顶发条机器人在走路，珊瑚红旋翼小飞蛋和屏幕脸喷气小球在悬停"><br><sub><code>robot_boxy</code> · <code>robot_bean</code> · <code>robot_buzz</code> · <code>robot_beep</code>：四款原创全彩立体像素小机器人，能真的转身；<a href="docs/robots_CN.md">制作流程和经验</a></sub></td>
@@ -202,6 +202,7 @@ node tools/render.mjs kunai --flip --cols 10                     # 水平翻转�
 | `src/robots/` | 机器人：立体像素渲染器和四款机器人（[制作流程和经验](docs/robots_CN.md)） |
 | `src/stage/` | 演示舞台：人物图集、稻草人、每款怎么演；`training_room.js` 是展示页的 2.5D 训练场（WebGL 2） |
 | `tools/` | 导出工具、自检、展示页和 README 动图生成 |
+| `skills/pixel-character/` | 角色制作规范，做成 Claude 能用的 skill，人也能照着做：步骤、脚本、[两个角色的规格](skills/pixel-character/references/spec_CN.md) |
 | `site/` | 展示页源码 |
 | `docs/` | README 用的标志和动图、交流群和赞助二维码 |
 

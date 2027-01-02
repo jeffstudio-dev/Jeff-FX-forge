@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__NAME__</title>
+<style>
+:root { --ink: #2b3040; --soft: #5d6679; --paper: #f0f1f4; --line: #c9cdd6; --on: #2f5b43; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 system-ui, "PingFang SC", "Noto Sans SC", sans-serif; }
+main { max-width: 1500px; margin: 0 auto; padding: 16px 12px 32px; }
+h1 { font-size: 20px; margin: 0 0 12px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; align-items: center; }
+.bar .bar { margin: 0; }
+button { font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; cursor: pointer; min-height: 36px; }
+button[aria-pressed=true] { background: var(--on); border-color: var(--on); color: #fff; }
+button:focus-visible { outline: 2px solid #d78629; outline-offset: 2px; }
+#view { position: relative; height: min(70vh, 640px); border-radius: 8px; overflow: hidden; background: #bcc1ca; }
+#view canvas { position: absolute; left: 0; top: 0; }
+#cv { image-rendering: pixelated; }
+#info { font-variant-numeric: tabular-nums; color: var(--soft); }
+</style>
+</head>
+<body>
+<main>
+<h1>__NAME__</h1>
+<div class="bar" id="actions" role="group"></div>
+<div class="bar">
+  <span class="bar" id="sizes" role="group"></span>
+  <span class="bar" id="sides" role="group"></span>
+  <span class="bar" id="backs" role="group"></span>
+  <button id="play"></button><button id="prev"></button><button id="next"></button><button id="slow"></button>
+</div>
+<div id="view"><canvas id="room"></canvas><canvas id="cv"></canvas></div>
+<p id="info"></p>
+</main>
+<script>
+/*ROOM*/
+const D = /*DATA*/ null, $ = (s) => document.querySelector(s), lang = navigator.language.startsWith("zh") ? "zh" : "en";
+const TEXT = {
+  en: { play: "Play", pause: "Pause", prev: "Previous frame", next: "Next frame", slow: "Slow", right: "Facing right", left: "Facing left", room: "Training room", plain: "Plain",
+    small: "Small", big: "Big", info: (d, A, i, r) => `${d.tall} px tall · canvas ${d.w}×${d.h} · ${A.fps} fps · frame ${i} / ${A.cycle}${r ? ` · round ${r} / ${A.n / A.cycle}` : ""}` },
+  zh: { play: "播放", pause: "暂停", prev: "上一帧", next: "下一帧", slow: "慢放", right: "朝右", left: "朝左", room: "训练场", plain: "纯色",
+    small: "小号", big: "大号", info: (d, A, i, r) => `人高 ${d.tall} 像素 · 画布 ${d.w}×${d.h} · ${A.fps} 帧/秒 · 第 ${i} / ${A.cycle} 帧${r ? ` · 第 ${r} / ${A.n / A.cycle} 圈` : ""}` },
+}[lang];
+document.documentElement.lang = lang;
+
+const sizes = Object.keys(D), still = matchMedia("(prefers-reduced-motion: reduce)").matches, strips = {};
+for (const s of sizes) for (const a in D[s].actions) {
+  const img = strips[s + a] = new Image();
+  img.onload = () => draw();
+  img.src = D[s].actions[a].png;
+}
+let size = sizes[0], action = Object.keys(D[size].actions)[0], side = "right", on = !still, slow = false;
+let t = 0, clock = 0, walked = 0, last = performance.now(), room = null;
+const openRoom = () => { try { room = createRoom($("#room")); } catch { room = null; } };
+openRoom();
+$("#room").addEventListener("webglcontextlost", (e) => { e.preventDefault(); room = null; });
+$("#room").addEventListener("webglcontextrestored", openRoom);
+let back = room ? "room" : "plain";
+
+const buttons = [];
+function group(box, list, get, set) {
+  for (const [value, label] of list) {
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.onclick = () => { set(value); sync(); };
+    buttons.push([b, () => get() === value]);
+    $(box).append(b);
+  }
+}
+group("#actions", Object.entries(D[size].actions).map(([id, a]) => [id, a[lang]]), () => action, (v) => { action = v; t = 0; });
+if (sizes.length > 1) group("#sizes", sizes.map((n) => [n, TEXT[n]]), () => size, (v) => {
+  size = v;
+  if (!D[size].actions[action]) action = Object.keys(D[size].actions)[0];
+  t = 0;
+});
+group("#sides", [["right", TEXT.right], ["left", TEXT.left]], () => side, (v) => { side = v; });
+if (room) group("#backs", [["room", TEXT.room], ["plain", TEXT.plain]], () => back, (v) => { back = v; });
+buttons.push([$("#play"), () => on], [$("#slow"), () => slow]);
+for (const id of ["prev", "next", "slow"]) $("#" + id).textContent = TEXT[id];
+
+const way = () => (side === "left" ? -1 : 1), current = () => D[size].actions[action];
+function sync() {
+  for (const [b, pressed] of buttons) b.setAttribute("aria-pressed", pressed());
+  $("#play").textContent = on ? TEXT.pause : TEXT.play;
+  draw();
+}
+function go(d) {
+  const A = current();
+  on = false;
+  t = (Math.min(Math.floor(t), A.n - 1) + d + A.n) % A.n;
+  walked += way() * A.step * d;
+  sync();
+}
+$("#play").onclick = () => { on = !on; sync(); };
+$("#slow").onclick = () => { slow = !slow; sync(); };
+$("#prev").onclick = () => go(-1);
+$("#next").onclick = () => go(1);
+addEventListener("keydown", (e) => {
+  if (e.key === "ArrowLeft") go(-1);
+  if (e.key === "ArrowRight") go(1);
+  if (e.key === " " && e.target.tagName !== "BUTTON") { e.preventDefault(); on = !on; sync(); }
+});
+addEventListener("resize", () => draw());
+
+function draw() {
+  const d = D[size], A = current(), left = side === "left", view = $("#view"), cv = $("#cv"), bg = $("#room"), R = devicePixelRatio || 1;
+  const W = Math.round(view.clientWidth * R), H = Math.round(view.clientHeight * R);
+  const zoom = Math.max(1, Math.floor(Math.min(W / (d.w * 0.8), H / (d.h * 0.95)))), w = Math.ceil(W / zoom), h = Math.ceil(H / zoom);
+  const resize = (c, cw, ch, scale) => {
+    if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; }
+    c.style.width = (cw * scale) / R + "px";
+    c.style.height = (ch * scale) / R + "px";
+  };
+  resize(cv, w, h, zoom);
+  const i = A.loop ? Math.floor(t) % A.n : Math.min(Math.floor(t), A.n - 1), x = Math.round(w / 2), y = Math.min(h - 8, Math.round(h * 0.8));
+  const g = cv.getContext("2d");
+  g.imageSmoothingEnabled = false;
+  g.clearRect(0, 0, w, h);
+  bg.hidden = back !== "room";
+  if (back === "room" && room) {
+    const k = d.tall > 80 ? 2 : 1, c = cameraAt(clock, still);
+    resize(bg, W, H, 1);
+    room.draw({ k: zoom * k, x: x * zoom, y: y * zoom, yaw: way() * c.yaw, pitch: c.pitch, scroll: walked / k, actors: [0] });
+  } else {
+    g.fillStyle = "#7e8593";
+    g.fillRect(0, y, w, h);
+    g.fillStyle = "#6c7382"; // marks that move with the steps show whether the feet slide
+    if (A.step) for (let m = -24 - (((Math.round(walked) % 24) + 24) % 24); m < w + 24; m += 24) g.fillRect(m, y + 4, 12, 2);
+  }
+  const img = strips[size + action], ox = left ? d.w - d.origin[0] : d.origin[0];
+  if (img.complete) g.drawImage(img, i * d.w, left ? d.h : 0, d.w, d.h, x - ox, y - d.origin[1], d.w, d.h);
+  $("#info").textContent = TEXT.info(d, A, (i % A.cycle) + 1, A.cycle < A.n && Math.floor(i / A.cycle) + 1);
+}
+function loop(now) {
+  const A = current(), dt = Math.min(0.1, (now - last) / 1e3), speed = slow ? 0.25 : 1;
+  last = now;
+  if (on) {
+    clock += dt;
+    t += dt * A.fps * speed;
+    walked += way() * A.step * A.fps * dt * speed;
+    if (!A.loop && t >= A.n + Math.round(A.fps * (A.stay ? 1 : 0.6))) t = 0;
+    draw();
+  }
+  requestAnimationFrame(loop);
+}
+sync();
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

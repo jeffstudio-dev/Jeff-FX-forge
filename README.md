@@ -56,6 +56,7 @@ own game.
 > In the showcase each size is one card that plays every action in turn; open it to pick actions and export them together.
 > She stands in the training room, a 2.5D backdrop that scrolls with her steps. Recolor robe, hat, hair and gem one by one;
 > tune the body bounce, hair and hem sway, staff angle and blinking.
+> [How she's made](skills/pixel-character/SKILL.md), from picture to finished actions, is a skill you can use for your own characters.
 
 - **2026-12-11 · 2.2 Robots.** Four original little robots: Boxy and Bean walk on stubby legs, Buzz hovers under a rotor,
   Beep hovers on two jets. Small 3D models rendered into full-color hard pixels, so they really turn.
@@ -100,7 +101,7 @@ node tools/render.mjs grenade_frost --seed 7
 
 <table>
 <tr>
-<td align="center" colspan="2"><b>Figures</b> · Lili the mage<br><img src="./docs/readme/fx/figures.webp" width="100%" alt="Lili, a pixel mage: Lili (hd-2d) idles, walks, runs and casts in the top row, Lili (pixel) jumps, strikes, cheers and falls below"><br><sub>Lili (pixel) <code>lili_*</code> 57 px tall · Lili (hd-2d) <code>lili_big_*</code> 112 px tall: nine actions each, recolorable, with tunable motion; flip horizontally to face left</sub></td>
+<td align="center" colspan="2"><b>Figures</b> · Lili the mage<br><img src="./docs/readme/fx/figures.webp" width="100%" alt="Lili, a pixel mage: Lili (hd-2d) idles, walks, runs and casts in the top row, Lili (pixel) jumps, strikes, cheers and falls below"><br><sub>Lili (pixel) <code>lili_*</code> 57 px tall · Lili (hd-2d) <code>lili_big_*</code> 112 px tall: nine actions each, recolorable, with tunable motion; flip horizontally to face left<br><b><a href="skills/pixel-character/SKILL.md">How they're made</a></b>, as a skill to make your own: <a href="skills/pixel-character/references/spec.md">both characters in numbers</a> · <a href="skills/pixel-character/references/gemini.md">pictures</a> · <a href="skills/pixel-character/references/parts.md">parts</a> · <a href="skills/pixel-character/references/actions.md">actions</a></sub></td>
 </tr>
 <tr>
 <td align="center" colspan="2"><b>Robots</b> · Boxy, Bean, Buzz, Beep<br><img src="./docs/readme/fx/robots.webp" width="100%" alt="Four little robots: an ivory wind-up box and a copper-domed wind-up robot walking, a coral rotor egg and a screen-faced jet ball hovering"><br><sub><code>robot_boxy</code> · <code>robot_bean</code> · <code>robot_buzz</code> · <code>robot_beep</code>: four original full-color 3D pixel robots that really turn; <a href="docs/robots.md">how they're made</a></sub></td>
@@ -226,6 +227,7 @@ Also: `--scale k` scales the whole effect (drawn bigger, not upscaled pixels).
 | `src/robots/` | The robots: 3D pixel renderer, the four robots ([how they're made](docs/robots.md)) |
 | `src/stage/` | Demo stage: hero atlas, straw target, how each effect is staged; `training_room.js`, the showcase's 2.5D training room (WebGL 2) |
 | `tools/` | Export, self-check, showcase and README animation builders |
+| `skills/pixel-character/` | How the characters are made, as a skill for Claude and a guide for everyone else: steps, scripts, and [both characters in numbers](skills/pixel-character/references/spec.md) |
 | `site/` | Showcase source |
 | `docs/` | README logo and animations, community and sponsorship QR codes |
 
