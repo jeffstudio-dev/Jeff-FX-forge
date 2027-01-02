@@ -60,7 +60,9 @@ export class Rng {
     to |= 0;
     if (from === to) return from;
     const bound = ((Math.abs(from - to) >>> 0) + 1) >>> 0;
-    return this._bounded(bound) + Math.min(from, to);
+    const base = Math.min(from, to);
+    // A full 32-bit span wraps `bound` to 0; skip modulo to avoid `r % 0` (NaN).
+    return (bound === 0 ? this.next() : this._bounded(bound)) + base;
   }
 }
 
