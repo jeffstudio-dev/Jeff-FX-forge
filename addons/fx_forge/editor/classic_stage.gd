@@ -15,7 +15,7 @@ const Instance := preload("../legacy/runtime/fx_instance.gd")
 const Layer := preload("../legacy/runtime/fx_layer.gd")
 const MissileConfig := preload("../legacy/runtime/fx_missile_config.gd")
 const MissilePathEditor := preload("missile_path_editor.gd")
-## 参考角色：由三维骨架画成的像素剑士（DNF 式比例），带呼吸的待机动画
+## 参考角色：由三维骨架画成的像素剑士（约 6 头身），带呼吸的待机动画
 const ReferenceFigure := preload("reference_figure.gd")
 ## 飞弹的终点放一个稻草人：被打中时摇晃、闪白、按元素染色
 const StrawTarget := preload("../runtime/fx_straw_target.gd")
