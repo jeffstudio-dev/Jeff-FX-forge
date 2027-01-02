@@ -1,7 +1,7 @@
 // Parameter tables (schemas). Each parameter is a plain object:
 //   id, kind, label (中文), label_en, default, group, tip, advanced, unit, scale (true = follows the overall scale)
 //   number kinds also have min / max / step; choice kinds have options = [[id, 中文, English], ...]
-//   show_if / hide_if / show_if_any describe when an editor should show it (see visibility.js)
+//   show_if / hide_if / show_if_any describe when an editor should show it (see visibility.js); hidden = never
 // Defaults, validation and the editor UI all come from these tables.
 
 import { clamp, fposmod, isEqualApprox, roundi } from "./math.js";

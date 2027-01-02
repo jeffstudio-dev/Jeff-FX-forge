@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jeff FX · Open-source pixel battle effects</title>
-<meta name="description" content="Jeff FX: open-source pixel-art battle effects in plain JavaScript. 37 effects (wuxia &amp; ninja moves, heavy firepower, fireworks, magic, robots). Tune them live in the browser and export sprite sheets for your game.">
+<meta name="description" content="Jeff FX: open-source pixel-art battle effects in plain JavaScript. 37 effects (wuxia &amp; ninja moves, heavy firepower, fireworks, magic, robots) and an animated pixel mage. Tune them live in the browser and export sprite sheets for your game.">
 <meta property="og:title" content="Jeff FX · Open-source pixel battle effects">
-<meta property="og:description" content="37 pixel-art effects in plain JavaScript, MIT licensed. Tune them in the browser and export sprite sheets.">
+<meta property="og:description" content="37 pixel-art effects and an animated mage in plain JavaScript, MIT licensed. Tune them in the browser and export sprite sheets.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%231d1d1b' d='M7 0h2v5h-2zM7 11h2v5h-2zM0 7h5v2h-5zM11 7h5v2h-5z'/%3E%3Cpath fill='%23d9f45f' d='M5 5h6v6h-6z'/%3E%3Cpath fill='%231d1d1b' d='M7 7h2v2h-2z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
 <script>
@@ -43,7 +43,7 @@
   <section class="wrap hero">
     <div>
       <h1><span data-i18n="h1a">Hand-tuned, frame by frame:</span><br><mark data-i18n="h1b">pixel battle effects</mark></h1>
-      <p class="sub" data-i18n="sub">Martial-arts moves, gunfire and grenades, fireworks, little robots — tuned frame by frame. Free and open source: tweak them right here, export sprite sheets and drop them into your game.</p>
+      <p class="sub" data-i18n="sub">Martial-arts moves, gunfire and grenades, fireworks, little robots, an animated mage — tuned frame by frame. Free and open source: tweak them right here, export sprite sheets and drop them into your game.</p>
       <div class="flow">
         <div><b data-i18n="flowSelf">Draw it yourself</b><span><span data-i18n="flowRef">find references</span><i>→</i><s data-i18n="flowDraw">draw dozens of frames, color, time it</s><i>→</i><span data-i18n="flowGame">into the game</span></span></div>
         <div class="us"><b>Jeff FX</b><span><span data-i18n="flowPick">pick one</span><i>→</i><span data-i18n="flowTune">tune it</span><i>→</i><span data-i18n="flowGame">into the game</span></span></div>
@@ -125,13 +125,14 @@
     </div>
     <div class="dlg-body">
       <div class="viewer">
-        <div class="stage" id="stage" data-bg="none"><canvas id="cv"></canvas><span class="busy" id="busy" hidden></span></div>
+        <div class="stage" id="stage" data-bg="none"><canvas id="room" class="room" hidden></canvas><canvas id="cv"></canvas><span class="busy" id="busy" hidden></span></div>
+        <div class="seg acts" id="acts" hidden></div>
         <div class="ctl">
           <div class="seg"><button type="button" id="play">❚❚</button><button type="button" id="again" data-i18n="again">Replay</button></div>
           <div class="seg" id="speeds"><button data-s="0.25">0.25×</button><button data-s="0.5">0.5×</button><button data-s="1" class="on">1×</button></div>
           <div class="seg" id="zooms"><button data-z="1">1×</button><button data-z="2">2×</button><button data-z="3">3×</button><button data-z="4">4×</button></div>
           <div class="seg" id="actorsSeg" hidden><button type="button" id="actorsBtn" class="on" data-i18n="actors">Hero &amp; target</button></div>
-          <div class="seg" id="bgs"><button data-bg="none" class="on" data-i18n="bgNone">None</button><button data-bg="dark" data-i18n="bgDark">Dark</button><button data-bg="ground" data-i18n="bgGround">Ground</button><button data-bg="sky" data-i18n="bgSky">Sky</button><button data-bg="light" data-i18n="bgLight">Light</button><button data-bg="black" data-i18n="bgBlack">Black</button></div>
+          <div class="seg" id="bgs"><button data-bg="room" data-i18n="bgRoom" hidden>Training room</button><button data-bg="none" class="on" data-i18n="bgNone">None</button><button data-bg="dark" data-i18n="bgDark">Dark</button><button data-bg="ground" data-i18n="bgGround">Ground</button><button data-bg="sky" data-i18n="bgSky">Sky</button><button data-bg="light" data-i18n="bgLight">Light</button><button data-bg="black" data-i18n="bgBlack">Black</button></div>
         </div>
         <div class="frameinfo" id="frameinfo"></div>
       </div>
@@ -155,6 +156,7 @@
           <p class="note" id="exportDemoNote" hidden data-i18n="exportDemo">The sprite sheet has the effect only, without the demo hero and target.</p>
           <div class="quick">
             <button type="button" class="btn dark small" id="dlSheet" data-i18n="dlSheet">Download PNG + JSON</button>
+            <button type="button" class="pill" id="dlAll" data-i18n="allActions" hidden>Download all actions (one sheet)</button>
             <button type="button" class="pill" id="copyCode" data-i18n="copyCode">Copy code</button>
             <button type="button" class="pill" id="copyLink" data-i18n="copyLink">Copy share link</button>
           </div>

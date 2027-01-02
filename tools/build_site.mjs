@@ -40,6 +40,7 @@ function pack(id, frames, w, h, ms, suffix) {
 
 let total = 0;
 for (const e of list()) {
+  if (e.character && !HERO.includes(e.id)) continue; // characters are drawn live on their card
   const t0 = Date.now();
   const r = renderAll(e.id);
   // frame durations in ms, rounded cumulatively so the total stays exact; one-shots hold 0.5 s before looping

@@ -2,6 +2,7 @@
 import * as FX from "./src/index.js";
 import { isShown } from "./src/core/visibility.js";
 import { GROUP_NAMES } from "./src/core/globals.js";
+import { createRoom, cameraAt } from "./src/stage/training_room.js";
 import MEDIA, { HERO, COMMUNITY, SUPPORT } from "./media/media.js";
 import { T } from "./i18n.js";
 
@@ -20,6 +21,10 @@ const lab = (d) => (lang === "zh" ? d.label : d.label_en || d.label);
 const optLab = (o) => (lang === "zh" ? o[1] : o[2] || o[1]);
 const EFFECTS = FX.list();
 const BY_ID = Object.fromEntries(EFFECTS.map((e) => [e.id, e]));
+const CHARS = Object.fromEntries(FX.CHARACTERS.map((c) => [c.id, c]));
+// what the library lists: every effect, and one entry per character instead of one per action
+const ENTRIES = EFFECTS.flatMap((e) => (!e.character ? [e] : CHARS[e.character].actions[0] === e.id ? [CHARS[e.character]] : []));
+const ENTRY = Object.fromEntries(ENTRIES.map((e) => [e.id, e]));
 const CAT = Object.fromEntries(FX.CATEGORIES.map((c) => [c.id, c]));
 const REPO = "https://github.com/jeffstudio-dev/Jeff-FX-forge";
 const PAGES = "https://jeffstudio-dev.github.io/Jeff-FX-forge";
@@ -55,7 +60,7 @@ $("#langBtn").addEventListener("click", () => {
   localStorage.setItem("jfx-lang", lang);
   applyLang();
   buildCats(); buildStats(); buildGrid(); buildStack();
-  if (cur) { fillInfo(); buildParams(); }
+  if (cur) { fillInfo(); buildActs(); buildParams(); }
 });
 $("#themeBtn").addEventListener("click", () => {
   const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
@@ -139,6 +144,32 @@ function buildStack() {
   loop();
 }
 
+// ---------------------------------------------------------------- training room: the 2.5D backdrop of the characters
+// One room per canvas; the sprite lies on its own canvas above it, always at whole pixels. null without WebGL 2.
+const lessMotion = matchMedia("(prefers-reduced-motion: reduce)");
+function makeRoom(canvas, t = 0, options) {
+  const open = () => { try { return createRoom(canvas, options); } catch (err) { console.error(err); return null; } };
+  let room = open(), turn = null, walked = 0;
+  if (!room) return null;
+  canvas.addEventListener("webglcontextlost", (ev) => { ev.preventDefault(); room = null; });
+  canvas.addEventListener("webglcontextrestored", () => { room = open(); });
+  return {
+    reopen() { t = 0; turn = null; },
+    /** dt: seconds since the last call. z: CSS pixels per sprite pixel. x, y: the ground point between the actors, in CSS pixels.
+     *  way: 1 facing right, -1 left. speed: sprite pixels walked per second. actors: where each stands from that point. scale: sprite pixels per room pixel. */
+    draw(dt, { z, x, y, way = 1, speed = 0, actors = [0], scale = 1 }) {
+      const d = devicePixelRatio || 1, W = Math.round(canvas.clientWidth * d), H = Math.round(canvas.clientHeight * d);
+      if (!room || !W || !H) return;
+      if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
+      t += dt;
+      turn = turn === null || lessMotion.matches ? way : turn + Math.sign(way - turn) * Math.min(Math.abs(way - turn), dt * 3); // the camera swings over to her other side
+      const cam = cameraAt(t, lessMotion.matches), yaw = cam.yaw * Math.sin((turn * Math.PI) / 2);
+      walked += (way * speed * dt) / Math.cos((yaw * Math.PI) / 180); // seen at an angle, the wall passes as fast as her feet
+      room.draw({ k: z * d * scale, x: x * d, y: y * d, pitch: cam.pitch, yaw, scroll: walked / scale, actors: actors.map((a) => a / scale) });
+    },
+  };
+}
+
 // ---------------------------------------------------------------- library
 let curCat = "all", query = "";
 function buildCats() {
@@ -150,11 +181,11 @@ function buildCats() {
     b.addEventListener("click", () => { curCat = id; buildCats(); filterGrid(); });
     box.append(b);
   };
-  add("all", tr("all"), EFFECTS.length);
-  for (const c of FX.CATEGORIES) add(c.id, nm(c), EFFECTS.filter((e) => e.category === c.id).length);
+  add("all", tr("all"), ENTRIES.length);
+  for (const c of FX.CATEGORIES) add(c.id, nm(c), ENTRIES.filter((e) => e.category === c.id).length);
 }
 function buildStats() {
-  $("#stats").replaceChildren(el("div", {}, el("b", { textContent: EFFECTS.length }), tr("statFx")));
+  $("#stats").replaceChildren(el("div", {}, el("b", { textContent: ENTRIES.length }), tr("statFx")));
 }
 // A card fills its box with the animation; a preset's card_scale (0.5 for the small robots) shows it smaller,
 // at a whole number of screen pixels per effect pixel so it stays crisp; re-fitted whenever the box changes size.
@@ -169,24 +200,65 @@ const cardFit = new ResizeObserver((entries) => {
     f.img.style.height = f.h * z + "px";
   }
 });
+// A character's card plays all its actions in turn, drawn live while the card is on screen; the corner names the action.
+// Loops play whole rounds for at least 1.5 s, one-shots play through and hold their last frame for a moment.
+const reels = new Set(), rooms = {};
+const reelView = new IntersectionObserver((entries) => { for (const e of entries) e.target._reel.on = e.isIntersecting; });
+function reelCard(c) {
+  const jobs = [], job = (k) => (jobs[k] ??= FX.makeJob(c.actions[k])), [bx, by, bw, bh] = c.card_box;
+  const [backdrop, room] = (rooms[c.id] ??= ((v) => [v, makeRoom(v, 2, { title: "" })])(el("canvas", { className: "room" }))); // made once: browsers allow few WebGL canvases
+  const canvas = el("canvas", { className: "px", width: bw, height: bh }), label = el("span", { className: "dur" });
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", nm(c));
+  const r = canvas._reel = { on: false, k: 0, f: -1, t: 0, step(dt) {
+    const e = BY_ID[c.actions[r.k]], j = job(r.k), loop = j.loop;
+    r.t += dt;
+    const n = loop ? e.round * Math.max(1, Math.ceil((1.5 * j.fps) / e.round)) : j.frameCount, f = Math.floor(r.t * j.fps);
+    if (!loop && f >= n && r.t < n / j.fps + 0.45) return;
+    if (f >= n) { r.k = (r.k + 1) % c.actions.length; r.t = 0; r.f = -1; return r.step(0); }
+    if (f === r.f) return;
+    r.f = f;
+    canvas.getContext("2d").putImageData(new ImageData(j.frame(f % j.frameCount).pixels, j.w, j.h), -bx, -by);
+    label.textContent = `${pick(e, "action_name")} ${r.k + 1}/${c.actions.length}`;
+  } };
+  r.scene = (dt) => {
+    const box = backdrop.getBoundingClientRect(), at = canvas.getBoundingClientRect(), z = at.width / bw, e = BY_ID[c.actions[r.k]];
+    room?.draw(dt, { z, x: at.left - box.left + (job(0).origin[0] - bx) * z, y: at.top - box.top + (job(0).origin[1] - by) * z, speed: e.step * job(r.k).fps, scale: c.room_scale });
+  };
+  reels.add(r);
+  reelView.observe(canvas);
+  r.step(0);
+  return { view: canvas, backdrop: room ? backdrop : "", label, w: bw, h: bh };
+}
+let reelLast = 0;
+requestAnimationFrame(function run(t) {
+  const dt = Math.min((t - reelLast) / 1000, 0.1);
+  reelLast = t;
+  if (!dlg.open) for (const r of reels) if (r.on) { if (!lessMotion.matches) r.step(dt); r.scene(lessMotion.matches ? 0 : dt); }
+  requestAnimationFrame(run);
+});
+function effectCard(e) {
+  const m = MEDIA[e.id];
+  return { view: el("img", { className: "px", src: m.file, loading: "lazy", width: m.w, height: m.h, alt: nm(e) }), w: m.w, h: m.h,
+    label: el("span", { className: "dur", textContent: m.loop ? "∞ " + m.seconds.toFixed(1) + "s" : m.seconds.toFixed(2) + "s" }) };
+}
 function buildGrid() {
   const grid = $("#grid");
   cardFit.disconnect();
+  reelView.disconnect();
+  reels.clear();
   grid.replaceChildren();
-  for (const e of EFFECTS) {
-    const m = MEDIA[e.id];
-    const img = el("img", { className: "px", src: m.file, loading: "lazy", width: m.w, height: m.h, alt: nm(e) });
-    const media = el("div", { className: "media", title: tr("tune") }, img,
-      el("span", { className: "tag", textContent: nm(CAT[e.category]) }),
-      el("span", { className: "dur", textContent: m.loop ? "∞ " + m.seconds.toFixed(1) + "s" : m.seconds.toFixed(2) + "s" }));
+  for (const e of ENTRIES) {
+    const m = e.actions ? reelCard(e) : effectCard(e), img = m.view;
+    const media = el("div", { className: "media", title: tr("tune") }, m.backdrop || "", img, el("span", { className: "tag", textContent: nm(CAT[e.category]) }), m.label);
     media.addEventListener("click", () => openFx(e.id));
     if (e.card_scale) { media._fit = { img, w: m.w, h: m.h, scale: e.card_scale }; cardFit.observe(media); }
     const tune = el("button", { type: "button", className: "pill main", textContent: tr("tune") });
     tune.addEventListener("click", () => openFx(e.id, "tune"));
     const copy = el("button", { type: "button", className: "pill", textContent: tr("copy") });
-    copy.addEventListener("click", () => copyText(codeFor(e.id, null)));
+    copy.addEventListener("click", () => copyText(e.actions ? codeForAll(e) : codeFor(e.id, null)));
     const sheet = el("button", { type: "button", className: "pill", textContent: tr("sheet") });
-    sheet.addEventListener("click", () => exportSheet(FX.get(e.id), e.id));
+    sheet.addEventListener("click", () => exportSheet((e.actions || [e.id]).map((id) => ({ id, preset: FX.get(id) })), e));
     const card = el("article", { className: "card" }, media,
       el("div", { className: "body" }, el("h3", { textContent: nm(e) }), el("code", { textContent: e.id }), el("p", { textContent: pick(e, "tagline") + " " + pick(e, "desc") })),
       el("div", { className: "foot" }, copy, sheet, tune));
@@ -198,8 +270,8 @@ function buildGrid() {
 function filterGrid() {
   let shown = 0;
   for (const card of $$("#grid .card")) {
-    const e = BY_ID[card.dataset.id];
-    const hay = [e.id, e.name, e.name_en, e.tagline, e.tagline_en, ...(e.tags || []), ...(e.tags_en || [])].join(" ").toLowerCase();
+    const e = ENTRY[card.dataset.id];
+    const hay = [e, ...(e.actions || []).map((id) => BY_ID[id])].flatMap((e) => [e.id, e.name, e.name_en, e.tagline, e.tagline_en, ...(e.tags || []), ...(e.tags_en || [])]).join(" ").toLowerCase();
     const ok = (curCat === "all" || e.category === curCat) && (!query || hay.includes(query));
     card.hidden = !ok;
     if (ok) shown++;
@@ -216,25 +288,51 @@ const dlg = $("#fx"), cv = $("#cv"), ctx = cv.getContext("2d");
 let cur = null; // { id, base, preset }
 let anim = { frames: [], w: 0, h: 0, fps: 30, loop: false, durations: [], origin: [0, 0] };
 let playing = true, speed = 1, zoom = 0, fi = 0, acc = 0, last = 0, gen = 0;
+const bgs = { fx: "none", figure: "room" }; // the backdrop last chosen for effects and for characters
+let room; // the dialog's training room, made when it is first needed
 let actors = true; // show the demo hero and straw target (effects that have a demo staging)
 
 function openFx(id, tab = "info", overrides = null) {
+  if (CHARS[id]) id = CHARS[id].actions[0];
   const e = BY_ID[id];
   if (!e) return;
   const base = FX.normalized(id);
   let preset = structuredClone(base);
   if (overrides) preset = FX.normalized(FX.withOverrides(preset, overrides));
-  cur = { id, base, preset };
+  const wasOpen = dlg.open;
+  cur = { id, base, preset, kind: e.character ? "figure" : "fx" };
   zoom = 0;
   $("#actorsSeg").hidden = !FX.hasDemo(id);
   $("#exportDemoNote").hidden = !FX.hasDemo(id);
   fillInfo();
+  buildActs();
   buildParams();
   setTab(tab);
   anim.frames = [];
-  if (!dlg.open) dlg.showModal();
+  if (!wasOpen) { cv.width = anim.w = 0; dlg.showModal(); } // no leftover picture of the last one
+  setBg(bgs[cur.kind], !wasOpen);
   rerender(0);
   updateHash();
+}
+// a character's actions as buttons under the stage; colors and other changes carry over from one action to the next
+function buildActs() {
+  const c = CHARS[BY_ID[cur.id].character];
+  $("#acts").hidden = $("#dlAll").hidden = !c;
+  $("#acts").replaceChildren(...(c ? c.actions : []).map((id) => {
+    const b = el("button", { type: "button", className: id === cur.id ? "on" : "", textContent: pick(BY_ID[id], "action_name") });
+    b.setAttribute("aria-pressed", String(id === cur.id));
+    b.addEventListener("click", () => switchAct(id));
+    return b;
+  }));
+}
+function switchAct(id) {
+  if (id === cur.id) return;
+  const z = zoom, ov = overridesOf();
+  fi = 0;
+  acc = 0;
+  openFx(id, $("#tabs button.on").dataset.tab, ov);
+  zoom = z; // all actions of a character share one canvas
+  $$("#acts button").find((b) => b.classList.contains("on"))?.focus();
 }
 function fillInfo() {
   const e = BY_ID[cur.id];
@@ -317,15 +415,18 @@ function renderDemo(my) {
   });
   $("#busy").hidden = true;
   const sizeChanged = anim.w !== d.w || anim.h !== d.h;
-  anim = { frames, w: d.w, h: d.h, fps: d.fps, loop: d.loop, durations: d.ms.map((ms) => (ms * d.fps) / 1000), origin: d.feet };
+  anim = { frames, w: d.w, h: d.h, fps: d.fps, loop: d.loop, durations: d.ms.map((ms) => (ms * d.fps) / 1000), origin: d.feet, target: d.target };
   if (fi >= frames.length) fi = 0;
   if (sizeChanged || !zoom) fitZoom();
 }
+// what of the picture has to fit on the stage: [x, y, w, h]; in the training room a character's empty margin may stick out
+const inRoom = () => $("#stage").dataset.bg === "room";
+const shownBox = () => (inRoom() && CHARS[BY_ID[cur.id].character]?.card_box) || [0, 0, anim.w, anim.h];
 function fitZoom(z) {
-  const st = $("#stage");
+  const st = $("#stage"), [, , bw, bh] = shownBox();
   if (!z) {
     const W = st.clientWidth - 16, H = Math.max(st.clientHeight, 300) - 16;
-    z = Math.max(1, Math.min(4, Math.floor(Math.min(W / anim.w, H / anim.h))));
+    z = Math.max(1, Math.min(CHARS[BY_ID[cur.id].character]?.open_zoom ?? 4, Math.floor(Math.min(W / bw, H / bh))));
   }
   zoom = z;
   cv.width = anim.w;
@@ -333,7 +434,33 @@ function fitZoom(z) {
   cv.style.width = anim.w * z + "px";
   cv.style.height = anim.h * z + "px";
   $$("#zooms button").forEach((b) => b.classList.toggle("on", +b.dataset.z === z));
+  drawRoom(0);
   draw();
+}
+// Backdrop of the stage. open: play the camera's opening move.
+function setBg(id, open = false) {
+  const st = $("#stage"), e = BY_ID[cur.id], fits = !!e.character || e.category === "robots" || FX.hasDemo(e.id); // things that stand on the ground
+  if (fits && room === undefined) { $("#room").hidden = false; room = makeRoom($("#room")); }
+  $('#bgs [data-bg="room"]').hidden = !fits || !room;
+  if (id === "room" && (!fits || !room)) id = "none";
+  st.dataset.bg = id;
+  $("#room").hidden = id !== "room";
+  if (id === "room" && open) room.reopen();
+  if (id !== "room") cv.style.left = cv.style.top = "";
+  $$("#bgs button").forEach((x) => x.classList.toggle("on", x.dataset.bg === id));
+}
+// The room behind the sprite: the ground line sits low on the stage and never below it.
+function drawRoom(dt) {
+  if (!inRoom() || !room || !cur || !anim.w) return;
+  const st = $("#stage"), W = st.clientWidth, H = st.clientHeight, [bx, by, bw, bh] = shownBox(), e = BY_ID[cur.id], flip = !!cur.preset.globals.flip_h;
+  const ox = flip && anim.target !== undefined ? anim.w - anim.origin[0] : anim.origin[0];
+  const oy = anim.origin[1] > anim.h * 0.7 ? anim.origin[1] : anim.h - 2; // a hovering robot's origin is its body: its shadow falls below it
+  const left = Math.round((W - bw * zoom) / 2 - bx * zoom), top = Math.round(Math.min((H - bh * zoom) * 0.62 - by * zoom, H - 28 - oy * zoom));
+  cv.style.left = left + "px";
+  cv.style.top = top + "px";
+  const way = flip ? -1 : 1, half = ((anim.target || 0) * way) / 2; // the camera looks at the middle between hero and target
+  room.draw(dt, { z: zoom, x: left + (ox + half) * zoom, y: top + oy * zoom, way, speed: (e.step || 0) * anim.fps,
+    actors: anim.target ? [-half, half] : [0], scale: CHARS[e.character]?.room_scale });
 }
 function draw() {
   const f = anim.frames[fi];
@@ -357,6 +484,7 @@ function tick(t) {
     }
     if (moved) draw();
   }
+  if (dlg.open) drawRoom(playing ? dt * speed : 0);
   requestAnimationFrame(tick);
 }
 requestAnimationFrame(tick);
@@ -370,7 +498,7 @@ $("#play").addEventListener("click", () => { playing = !playing; $("#play").text
 $("#again").addEventListener("click", () => { fi = 0; acc = 0; playing = true; $("#play").textContent = "❚❚"; draw(); });
 $$("#speeds button").forEach((b) => b.addEventListener("click", () => { speed = +b.dataset.s; $$("#speeds button").forEach((x) => x.classList.toggle("on", x === b)); }));
 $$("#zooms button").forEach((b) => b.addEventListener("click", () => fitZoom(+b.dataset.z)));
-$$("#bgs button").forEach((b) => b.addEventListener("click", () => { $("#stage").dataset.bg = b.dataset.bg; $$("#bgs button").forEach((x) => x.classList.toggle("on", x === b)); }));
+$$("#bgs button").forEach((b) => b.addEventListener("click", () => { bgs[cur.kind] = b.dataset.bg; setBg(b.dataset.bg, true); fitZoom(); }));
 
 // ---------------------------------------------------------------- parameter panel
 const SKIP_GLOBALS = new Set(["canvas_w", "canvas_h", "frames", "fps", "origin_x", "origin_y", "below_actors", "hold_frame", "hold_mult", "theme"]);
@@ -511,6 +639,11 @@ function codeFor(id, ov) {
   const args = ov ? `"${id}", ${JSON.stringify(ov)}` : `"${id}"`;
   return `import { makeJob } from "${PAGES}/src/index.js";\n\nconst job = makeJob(${args});\n// job.w × job.h, job.frameCount frames at job.fps; origin = job.origin\nconst { pixels } = job.frame(0); // Uint8ClampedArray, RGBA`;
 }
+// every action of a character, as jobs by name
+function codeForAll(c) {
+  const ids = Object.fromEntries(c.actions.map((id) => [BY_ID[id].action, id]));
+  return `import { makeJob } from "${PAGES}/src/index.js";\n\n// ${c.name_en}: all actions share one canvas and origin, so switching never moves the sprite\nconst ids = ${JSON.stringify(ids)};\nconst actions = Object.fromEntries(Object.entries(ids).map(([name, id]) => [name, makeJob(id)]));\nconst job = actions.walk;\nconst { pixels } = job.frame(0); // Uint8ClampedArray, RGBA, job.w × job.h`;
+}
 const b64 = (s) => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 const unb64 = (s) => decodeURIComponent(escape(atob(s.replace(/-/g, "+").replace(/_/g, "/"))));
 function shareUrl() {
@@ -524,30 +657,39 @@ function updateHash() {
 }
 $("#copyCode").addEventListener("click", () => copyText(codeFor(cur.id, overridesOf())));
 $("#copyLink").addEventListener("click", () => copyText(shareUrl()));
-$("#dlSheet").addEventListener("click", () => exportSheet(cur.preset, cur.id));
+$("#dlSheet").addEventListener("click", () => exportSheet([{ id: cur.id, preset: cur.preset }], BY_ID[cur.id]));
+$("#dlAll").addEventListener("click", () => {
+  const c = CHARS[BY_ID[cur.id].character], ov = overridesOf() || {};
+  exportSheet(c.actions.map((id) => ({ id, preset: FX.withOverrides(FX.get(id), ov) })), c);
+});
 
 // ---------------------------------------------------------------- sprite-sheet export (in the browser)
-function exportSheet(preset, id) {
-  const r = FX.renderAll(preset);
-  const n = r.frames.length, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
-  const c = el("canvas", { width: cols * r.w, height: rows * r.h });
+// items: [{ id, preset }], one effect or all actions of a character (same canvas), each with its own frame tag; e: what the file is named after
+function exportSheet(items, e) {
+  const runs = items.map(({ id, preset }) => ({ id, ...FX.renderAll(preset) })), { w, h, origin } = runs[0];
+  const all = runs.flatMap((r) => r.frames.map((px, i) => ({ px, key: `${r.id} ${i}`, ms: Math.round((1000 * r.durations[i]) / r.fps) })));
+  const n = all.length, cols = Math.ceil(Math.sqrt(n)), rows = Math.ceil(n / cols);
+  const c = el("canvas", { width: cols * w, height: rows * h });
   const x = c.getContext("2d");
   const frames = {};
-  r.frames.forEach((px, i) => {
-    const fx = (i % cols) * r.w, fy = Math.floor(i / cols) * r.h;
-    x.putImageData(new ImageData(px, r.w, r.h), fx, fy);
-    frames[`${id} ${i}`] = { frame: { x: fx, y: fy, w: r.w, h: r.h }, rotated: false, trimmed: false,
-      spriteSourceSize: { x: 0, y: 0, w: r.w, h: r.h }, sourceSize: { w: r.w, h: r.h }, duration: Math.round((1000 * r.durations[i]) / r.fps) };
+  all.forEach(({ px, key, ms }, i) => {
+    const fx = (i % cols) * w, fy = Math.floor(i / cols) * h;
+    x.putImageData(new ImageData(px, w, h), fx, fy);
+    frames[key] = { frame: { x: fx, y: fy, w, h }, rotated: false, trimmed: false,
+      spriteSourceSize: { x: 0, y: 0, w, h }, sourceSize: { w, h }, duration: ms };
   });
-  const e = BY_ID[id];
-  const json = { frames, meta: { app: REPO, image: `${id}.png`, format: "RGBA8888", size: { w: c.width, h: c.height }, scale: "1",
-    frameTags: [{ name: id, from: 0, to: n - 1, direction: "forward" }],
-    jeff_fx: { id, name: e?.name, name_en: e?.name_en, fps: r.fps, loop: r.loop, frames: n, frame_size: { w: r.w, h: r.h }, columns: cols,
-      pivot: { x: r.origin[0], y: r.origin[1] }, pivot_normalized: { x: r.origin[0] / r.w, y: r.origin[1] / r.h } } } };
+  let at = 0;
+  const tags = runs.map((r) => ({ name: r.id, from: at, to: (at += r.frames.length) - 1, direction: "forward" }));
+  const one = runs.length === 1 ? { fps: runs[0].fps, loop: runs[0].loop }
+    : { actions: Object.fromEntries(runs.map((r, i) => [BY_ID[r.id].action, { from: tags[i].from, to: tags[i].to, fps: r.fps, loop: r.loop, round: BY_ID[r.id].round }])) };
+  const json = { frames, meta: { app: REPO, image: `${e.id}.png`, format: "RGBA8888", size: { w: c.width, h: c.height }, scale: "1",
+    frameTags: tags,
+    jeff_fx: { id: e.id, name: e.name, name_en: e.name_en, ...one, frames: n, frame_size: { w, h }, columns: cols,
+      pivot: { x: origin[0], y: origin[1] }, pivot_normalized: { x: origin[0] / w, y: origin[1] / h } } } };
   const save = (blob, name) => { const a = el("a", { href: URL.createObjectURL(blob), download: name }); document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); };
   c.toBlob((blob) => {
-    save(blob, `${id}.png`);
-    setTimeout(() => save(new Blob([JSON.stringify(json, null, 2)], { type: "application/json" }), `${id}.json`), 300);
+    save(blob, `${e.id}.png`);
+    setTimeout(() => save(new Blob([JSON.stringify(json, null, 2)], { type: "application/json" }), `${e.id}.json`), 300);
     toast(tr("downloaded"));
   }, "image/png");
 }
@@ -561,7 +703,7 @@ buildGrid();
 function fromHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   const id = h.get("fx");
-  if (!id || !BY_ID[id]) return;
+  if (!id || !(BY_ID[id] || CHARS[id])) return;
   let ov = null;
   try { if (h.get("o")) ov = JSON.parse(unb64(h.get("o"))); } catch { ov = null; }
   openFx(id, ov ? "tune" : "info", ov);

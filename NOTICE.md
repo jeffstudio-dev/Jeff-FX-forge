@@ -25,6 +25,24 @@ two-buffer canvas (opaque color plus additive light, faded with a 4×4 ordered d
 四款机器人（方方、豆豆、嗡嗡、嘀嘀）是原创造型：由代码搭的立体小模型，用本库自己的渲染器画成像素，按 MIT 发布。
 颜色 + 叠加光的两层画布参考了 pixelfx 画笔的做法（MIT），代码为本库独立编写。
 
+## Figures · 人物
+
+Lili the mage (`src/figures/`) is our own character. Her look and key poses were generated with Google Gemini from briefs we
+wrote; no existing character or artwork was used as a reference. The pixels were then rebuilt one by one, reduced to a fixed
+palette, cut into parts, corrected, and animated in code. Released under the MIT license like the rest of the library.
+
+法师莉莉（`src/figures/`）是我们自己的角色。形象和关键姿势由 Google Gemini 按我们写的要求生成，没有参考任何现成的角色或画作；
+之后逐像素还原、收成固定的颜色、拆成部件、修正，再由代码编排动作。按 MIT 发布。
+
+## Training room · 训练场
+
+The showcase's 2.5D training room (`src/stage/training_room.js`) is our own code. The idea of a tiled test room with a slowly
+swinging camera, and the camera angles, follow a video posted by [@null_assets on X](https://x.com/null_assets/status/2137923474157089224);
+no files or code were taken from it.
+
+展示页的 2.5D 训练场（`src/stage/training_room.js`）是自己写的代码。「贴瓷砖的测试房间 + 慢慢摆动的镜头」这个想法和镜头角度，参考了
+[X 上 @null_assets 发的一段视频](https://x.com/null_assets/status/2137923474157089224)；没有拿它的任何文件或代码。
+
 ## pixelfx and Sprite Fusion
 
 Several effects follow techniques and recipes from these open-source projects. No files were copied; the code was written independently for this library.

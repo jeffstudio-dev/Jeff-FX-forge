@@ -28,21 +28,24 @@ import ring from "./modules/ring.js";
 import taiji from "./modules/taiji.js";
 import windOrb from "./modules/wind_orb.js";
 import robot from "./modules/robot.js";
+import figure from "./modules/figure.js";
 
 import wuxia from "./presets/wuxia.js";
 import heavy from "./presets/heavy.js";
 import fireworks from "./presets/fireworks.js";
 import magic from "./presets/magic.js";
 import robots from "./presets/robots.js";
+import figures, { CHARACTERS } from "./presets/figures.js";
 
-export const VERSION = "2.2.0";
+export const VERSION = "2.3.0";
 
 export const MODULES = Object.fromEntries(
-  [particles, burst, light, ring, glyph, anqi, lightningThrust, windOrb, taiji, dragon, dragonClaw, gatling, grenade, bipolarVoid, angelGuard, robot].map((m) => [m.id, m]),
+  [particles, burst, light, ring, glyph, anqi, lightningThrust, windOrb, taiji, dragon, dragonClaw, gatling, grenade, bipolarVoid, angelGuard, robot, figure].map((m) => [m.id, m]),
 );
 
 // Newest category first: the showcase lists categories and effects in this order.
 export const CATEGORIES = [
+  { id: "figures", name: "人物", name_en: "Figures" },
   { id: "robots", name: "机器人", name_en: "Robots" },
   { id: "magic", name: "魔法", name_en: "Magic" },
   { id: "wuxia", name: "武侠与忍术", name_en: "Wuxia & Ninja" },
@@ -50,8 +53,11 @@ export const CATEGORIES = [
   { id: "fireworks", name: "烟花", name_en: "Fireworks" },
 ];
 
-export const EFFECTS = [...robots, ...magic, ...wuxia, ...heavy, ...fireworks];
+export const EFFECTS = [...figures, ...robots, ...magic, ...wuxia, ...heavy, ...fireworks];
 const BY_ID = new Map(EFFECTS.map((e) => [e.id, e]));
+
+// Characters group the presets that are actions of the same figure: { id, name, name_en, ..., actions: [preset ids] }.
+export { CHARACTERS };
 
 // All effects, or the ones in one category.
 export const list = (category) => (category ? EFFECTS.filter((e) => e.category === category) : EFFECTS.slice());

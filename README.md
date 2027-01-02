@@ -9,7 +9,7 @@
 # Jeff FX
 
 **Open-source pixel-art battle effects in plain JavaScript.**<br>
-37 effects (wuxia & ninja moves, heavy firepower, fireworks, magic, robots). Tune them live in the browser and export sprite sheets for any engine.
+37 effects (wuxia & ninja moves, heavy firepower, fireworks, magic, robots) and a pixel mage in two sizes with 18 animations. Tune them live in the browser and export sprite sheets for any engine.
 
 <a href="#support"><img src="https://img.shields.io/badge/%E2%98%95%20Support%20the%20author-d9f45f?style=for-the-badge" alt="☕ Support the author" height="32"></a>
 
@@ -19,14 +19,14 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/jeffstudio-dev/Jeff-FX-forge)](https://github.com/jeffstudio-dev/Jeff-FX-forge/stargazers)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
-[![Version 2.2.0](https://img.shields.io/badge/version-2.2.0-d9f45f)](CHANGELOG.md)
+[![Version 2.3.0](https://img.shields.io/badge/version-2.3.0-d9f45f)](CHANGELOG.md)
 [![Check](https://github.com/jeffstudio-dev/Jeff-FX-forge/actions/workflows/check.yml/badge.svg)](https://github.com/jeffstudio-dev/Jeff-FX-forge/actions/workflows/check.yml)
 [![JavaScript, no dependencies](https://img.shields.io/badge/JavaScript-no%20dependencies-f7df1e?logo=javascript&logoColor=black)](src/index.js)
 [![Godot version on the godot branch](https://img.shields.io/badge/Godot%204-godot%20branch-478cbf?logo=godotengine&logoColor=white)](https://github.com/jeffstudio-dev/Jeff-FX-forge/tree/godot)
 
 <img src="./docs/readme/cover.webp" width="100%" alt="Five effects playing at once: Soaring Dragon, Blaze Grenade, Heart firework, the demo hero using Lightning Lunge on a straw target, Bullet Storm Gatling">
 
-[**▶ See all 37 in the showcase**](https://jeffstudio-dev.github.io/Jeff-FX-forge/) · [**China mirror**](https://jeffstudio.work/)
+[**▶ See all 39 in the showcase**](https://jeffstudio-dev.github.io/Jeff-FX-forge/) · [**China mirror**](https://jeffstudio.work/)
 
 </div>
 
@@ -49,11 +49,17 @@ own game.
 ## What's new
 
 > [!IMPORTANT]
-> ### 🤖 2026-12-11 · 2.2 Robots
-> Four original little robots: Boxy and Bean walk on stubby legs with a wind-up key turning on their backs, Buzz hovers
-> under a two-blade rotor, Beep hovers on two plasma jets with a pixel face on its screen. They are small 3D models
-> rendered into full-color hard pixels, so they really turn; recolor them with one hue / saturation / lightness set.
-> [How they're made](docs/robots.md).
+> ### 🧙 2027-01-01 · 2.3 The first character: Lili the mage
+> Drawn separately at two sizes: Lili (pixel), 57 pixels tall, about the demo hero's height, so the library's effects fit
+> her as they are, and Lili (hd-2d), 112 pixels tall for close-ups. Nine actions each: idle, walk, run, jump, staff strike, cast, hurt, knocked down
+> and cheer, all on one canvas with one origin between the feet, so switching actions never makes her jump.
+> In the showcase each size is one card that plays every action in turn; open it to pick actions and export them together.
+> She stands in the training room, a 2.5D backdrop that scrolls with her steps. Recolor robe, hat, hair and gem one by one;
+> tune the body bounce, hair and hem sway, staff angle and blinking.
+
+- **2026-12-11 · 2.2 Robots.** Four original little robots: Boxy and Bean walk on stubby legs, Buzz hovers under a rotor,
+  Beep hovers on two jets. Small 3D models rendered into full-color hard pixels, so they really turn.
+  [How they're made](docs/robots.md).
 
 - **2026-11-30 · 2.1 Demo hero and straw target.** The shuriken, darts, Lightning Lunge and Wind Blade Orb are played by
   a demo hero on a straw target that rocks, flashes and sheds straw.
@@ -88,11 +94,14 @@ node tools/render.mjs grenade_frost --seed 7
 
 ## Effect library
 
-37 effects in five categories; search, filter and tune all of them in the
+39 entries in six categories (37 effects and 2 characters with nine actions each); search, filter and tune all of them in the
 [showcase](https://jeffstudio-dev.github.io/Jeff-FX-forge/). The id under each one goes straight into `makeJob` or
 `tools/render.mjs`.
 
 <table>
+<tr>
+<td align="center" colspan="2"><b>Figures</b> · Lili the mage<br><img src="./docs/readme/fx/figures.webp" width="100%" alt="Lili, a pixel mage: Lili (hd-2d) idles, walks, runs and casts in the top row, Lili (pixel) jumps, strikes, cheers and falls below"><br><sub>Lili (pixel) <code>lili_*</code> 57 px tall · Lili (hd-2d) <code>lili_big_*</code> 112 px tall: nine actions each, recolorable, with tunable motion; flip horizontally to face left</sub></td>
+</tr>
 <tr>
 <td align="center" colspan="2"><b>Robots</b> · Boxy, Bean, Buzz, Beep<br><img src="./docs/readme/fx/robots.webp" width="100%" alt="Four little robots: an ivory wind-up box and a copper-domed wind-up robot walking, a coral rotor egg and a screen-faced jet ball hovering"><br><sub><code>robot_boxy</code> · <code>robot_bean</code> · <code>robot_buzz</code> · <code>robot_beep</code>: four original full-color 3D pixel robots that really turn; <a href="docs/robots.md">how they're made</a></sub></td>
 </tr>
@@ -115,10 +124,11 @@ node tools/render.mjs grenade_frost --seed 7
 </table>
 
 <details>
-<summary><b>All 37 effects and their ids</b></summary>
+<summary><b>All ids: 37 effects, 2 characters × 9 actions</b></summary>
 
 | Category | Effects |
 |---|---|
+| Figures (2) | Lili (pixel), 57 px tall: Idle `lili_idle` · Walk `lili_walk` · Run `lili_run` · Jump `lili_jump` · Staff Strike `lili_attack` · Cast `lili_cast` · Hurt `lili_hurt` · Knocked Down `lili_down` · Cheer `lili_cheer`; Lili (hd-2d), 112 px tall: `lili_big_` instead of `lili_` |
 | Robots (4) | Boxy `robot_boxy` · Bean `robot_bean` · Buzz `robot_buzz` · Beep `robot_beep` |
 | Magic (2) | Bipolar Void `bipolar_void` · Angel Guard `angel_guard` |
 | Wuxia & Ninja (11) | Soaring Dragon `flying_dragon` · Twin Dragons `double_dragon` · Dragon Claw `dragon_claw` · Kunai `kunai` · Triple Shuriken `shuriken` · Lightning Shuriken `shuriken_lightning` · Dart `feibiao` · Dart Volley `feibiao_volley` · Lightning Lunge `lightning_lunge` · Wind Blade Orb `wind_blade_orb` · Taiji Formation `taiji_formation` |
@@ -187,7 +197,7 @@ const d = renderDemo("feibiao_volley");
 ## Command line
 
 ```bash
-node tools/render.mjs --list                                     # all 37 effects
+node tools/render.mjs --list                                     # every id
 node tools/render.mjs dragon_claw --seed 3 --out out/dragon_claw # sprite sheet PNG + JSON
 node tools/render.mjs firework_heart --frames                    # one PNG per frame
 node tools/render.mjs kunai --flip --cols 10                     # mirrored, 10 frames per row
@@ -211,9 +221,10 @@ Also: `--scale k` scales the whole effect (drawn bigger, not upscaled pixels).
 | `src/core/` | Renderer core: random numbers, canvas, particles, post-processing (outline, soft glow, additive light), parameter tables |
 | `src/modules/` | Effect modules (what to draw and how it moves) |
 | `src/schema/` | Parameter descriptions per module (names, ranges, when they show) |
-| `src/presets/` | The 37 presets |
+| `src/presets/` | The 37 effects and the characters' 18 actions, one preset each |
+| `src/figures/` | Figures: hand-sized pixel parts, action tables and the code that puts them together |
 | `src/robots/` | The robots: 3D pixel renderer, the four robots ([how they're made](docs/robots.md)) |
-| `src/stage/` | Demo stage: hero atlas, straw target, how each effect is staged |
+| `src/stage/` | Demo stage: hero atlas, straw target, how each effect is staged; `training_room.js`, the showcase's 2.5D training room (WebGL 2) |
 | `tools/` | Export, self-check, showcase and README animation builders |
 | `site/` | Showcase source |
 | `docs/` | README logo and animations, community and sponsorship QR codes |
@@ -243,6 +254,8 @@ Jeff FX 1.x, the Godot 4 plugin with 129 effects, lives on the
 - The demo hero (a wuxia youth) is an original character drawn by code from a 3D skeleton, released under
   **CC0 1.0**: use it freely.
 - The four robots (Boxy, Bean, Buzz, Beep) are original designs drawn by code, MIT like the rest of the library.
+- Lili's look and key poses were generated with Gemini from our own briefs, then rebuilt pixel by pixel, cut into parts and
+  animated in code; MIT, see [NOTICE.md](NOTICE.md).
 - Some effects follow techniques from these open-source projects (no files copied, code written independently):
   [pixelfx](https://github.com/patch-gg/pixelfx) (particles, fireworks, hit sparks, lightning, muzzle flashes, tracers,
   grenades, the robots' color + light two-buffer canvas), [Sprite Fusion pixel-art VFX](https://www.spritefusion.com/pixel-art-vfx) (explosion, muzzle flash, impact

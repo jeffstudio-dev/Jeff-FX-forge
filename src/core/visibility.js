@@ -12,6 +12,7 @@ const layerDef = (id) => LAYER_DEFS.find((d) => d.id === id);
 
 // preset: full (normalized) preset; d: parameter definition; scope: "global" | "layer" | "param"; layer: index or -1
 export function isShown(preset, modules, d, scope, layer) {
+  if (d.hidden) return false;
   if (scope === "layer") {
     const m = modules[preset.layers[layer]?.module];
     const rule = m?.layerRules?.[d.id];

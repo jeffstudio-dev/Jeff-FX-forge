@@ -1,5 +1,38 @@
 # Changelog
 
+## 2.3.0 · 2027-01-01
+
+- Figures category with the first character, Lili the mage, in two separately drawn sizes: Lili (pixel), 57 pixels tall
+  (`lili_*`), and Lili (hd-2d), 112 pixels tall (`lili_big_*`). Nine actions each: idle, walk, run, jump, attack, cast,
+  hurt, down, cheer. All actions of a size share one canvas and one origin between the feet; she faces right, `flip_h`
+  turns her left. Parameters: hue of robe, hat, hair and gem, hue / saturation / lightness for everything, body bounce,
+  hair and hem sway, staff tilt and reach, blinking, gem glow.
+  人物大类，第一位是法师莉莉，两个尺寸分别画：莉莉（像素）57 像素高（`lili_*`）、莉莉（hd-2d）112 像素高（`lili_big_*`），各 9 套动作：待机、行走、奔跑、
+  跳跃、杖击、施法、受击、倒地、胜利。同一尺寸的动作共用画布和脚底原点；默认朝右，朝左用 `flip_h`。可调：袍子 / 帽子 / 头发 / 宝石色相，
+  整体色相 / 饱和度 / 明暗，身体起伏、头发衣摆飘动、法杖角度、杖头离手远近、眨眼、宝石亮度。
+- The showcase lists a character as one card that plays all its actions in turn; its dialog has a button per action, keeps
+  colors and other changes while you switch, and exports all actions as one sheet with a frame tag each. `CHARACTERS` from
+  `src/index.js` gives the same grouping in code.
+  展示页里一个角色一张卡，轮播全部动作；点开后逐个动作看，换的颜色和参数切换时保留，也能把整套动作导出成一张图，每个动作一个标签。
+  代码里用 `CHARACTERS` 取同样的分组。
+- Characters stand in the training room by default, in their card and in their dialog: a 2.5D backdrop (`src/stage/training_room.js`,
+  WebGL 2, no dependencies). Its wall and floor are real 3D seen through a slowly swinging camera; the sprites in front stay
+  flat and on whole pixels. Floor and wall move with a character's steps, at any playback speed. Robots and demos staged with the hero can use it too (the
+  "Training room" button); without WebGL 2 the checkerboard stays. Exports keep their transparent background.
+  角色默认站在「训练场」里，卡片和弹窗都是。训练场是 2.5D 背景（`src/stage/training_room.js`，WebGL 2，无依赖）：墙和地是真 3D，镜头慢慢摆动；
+  前面的像素图是平的，始终整数倍。走、跑时墙和地按步幅移动，慢放、暂停都跟着。机器人和带演示人物的特效也能点「训练场」换上；
+  浏览器不支持 WebGL 2 时仍是透明格子。导出的图还是透明底。
+- Presets of figures carry `step`: how many pixels the character moves forward in one frame (walk, run; 0 for the others).
+  人物预设带 `step`：每帧往前走几个像素（行走、奔跑；其他动作是 0）。
+- On phones the showcase dialog no longer draws the About / Tune / Export panel over the playback buttons.
+  手机上打开弹窗，说明 / 调参 / 导出面板不再压住播放按钮。
+- A module parameter marked `hidden: true` stays out of editors (used for a figure's size and action, which go with the
+  preset's canvas and frame count).
+  参数可以标 `hidden: true`，调参面板不显示（人物的尺寸和动作跟着预设的画布、帧数走）。
+- `tools/readme_media.mjs figures` draws `docs/readme/fx/figures.webp`. Every existing effect and demo renders the same
+  pixels as before.
+  已有特效和演示的画面逐帧不变。
+
 ## 2.2.0 · 2026-12-11
 
 - Robots category: Boxy (`robot_boxy`) and Bean (`robot_bean`) walk, Buzz (`robot_buzz`) and Beep (`robot_beep`) hover.

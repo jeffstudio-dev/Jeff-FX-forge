@@ -3,10 +3,11 @@
 //   layers.webp   — Soaring Dragon taken apart: three groups of layers, then the whole effect
 //   fx/<id>.webp  — one effect per file for the effect-library table
 //   fx/robots.webp — the four robots side by side
+//   fx/figures.webp — Lili: four actions in the big size, four in the small one
 // Everything is drawn on the dark stage at 2× (one effect pixel = 2, 3 or 4 image pixels), so it stays sharp on GitHub.
 //
 //   node tools/readme_media.mjs            (PYTHON=/path/to/python3 to pick the interpreter)
-//   node tools/readme_media.mjs robots     only some of them: cover, layers, library, robots
+//   node tools/readme_media.mjs robots     only some of them: cover, layers, library, robots, figures
 
 import fs from "node:fs";
 import os from "node:os";
@@ -242,6 +243,23 @@ if (want("robots")) {
     return { rect: [i * (CW + G), 0, CW, CH], src, crop: bbox(src), p: 4, k: Math.round(T / len) };
   });
   sheet("fx/robots.webp", 4 * CW + 3 * G, CH, cells, T);
+}
+
+// ------------------------------------------------------------------ figures
+// Lili at 3×, 860 logical pixels wide: the big size in the top row, the small one below, on one 4.8 s timeline. A loop is
+// stretched by a few percent where needed, so a whole number of rounds fits.
+if (want("figures")) {
+  const S = 2, G = 8 * S, CW = 209 * S, T = 4800, H1 = 200 * S, H2 = 116 * S;
+  const cell = (id, i, y, h, k) => {
+    const src = source(id, { hold: 0 }), len = src.ms.reduce((a, b) => a + b, 0);
+    if (get(id).globals.loop) src.ms = src.ms.map((m) => (m * T) / k / len);
+    return { rect: [i * (CW + G), y, CW, h], src, crop: bbox(src), p: 3, k };
+  };
+  const cells = [
+    ...[["lili_big_idle", 1], ["lili_big_walk", 2], ["lili_big_run", 2], ["lili_big_cast", 2]].map(([id, k], i) => cell(id, i, 0, H1, k)),
+    ...[["lili_jump", 3], ["lili_attack", 3], ["lili_cheer", 2], ["lili_down", 2]].map(([id, k], i) => cell(id, i, H1 + G, H2, k)),
+  ];
+  sheet("fx/figures.webp", 4 * CW + 3 * G, H1 + G + H2, cells, T);
 }
 
 fs.rmSync(tmp, { recursive: true, force: true });
